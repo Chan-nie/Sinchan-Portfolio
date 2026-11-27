@@ -1,5 +1,7 @@
 import AsciiPortrait from "@/components/AsciiPortrait";
 import SpaceBackground from "@/components/SpaceBackground";
+import RiseReveal from "@/components/RiseReveal";
+import AutoFillText from "@/components/AutoFillText";
 
 export default function HomePage() {
   return (
@@ -12,16 +14,26 @@ export default function HomePage() {
 
       <div className="relative z-10 mx-auto grid min-h-[calc(100vh-73px)] max-w-6xl grid-cols-1 items-center gap-12 px-6 py-12 lg:grid-cols-12">
         <section className="space-y-5 lg:col-span-5">
-          <h1 className="font-serif text-5xl font-semibold tracking-tight text-[#FBF5FF] sm:text-6xl">
-            Sinchan Suvarna
-          </h1>
-          <p className="text-lg leading-relaxed text-[#FBF5FF]/85">
-            I teach AI new tricks and make websites do backflips.
-          </p>
+          <RiseReveal delayMs={0} durationMs={1000} yOffset={36} masked>
+            <h1 className="font-serif text-5xl font-semibold tracking-tight text-[#FBF5FF] sm:text-6xl">
+              Sinchan Suvarna
+            </h1>
+          </RiseReveal>
+
+          <AutoFillText
+            as="p"
+            text="I teach AI new tricks and make websites do backflips."
+            delayMs={250}
+            wordStepMs={90}
+            softEdgeWords={3}
+            className="text-lg leading-relaxed"
+          />
         </section>
 
         <section className="lg:col-span-7">
-          <AsciiPortrait />
+          <RiseReveal delayMs={220} durationMs={1200} yOffset={24} masked={false}>
+            <AsciiPortrait />
+          </RiseReveal>
         </section>
       </div>
     </main>
