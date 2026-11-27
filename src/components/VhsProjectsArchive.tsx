@@ -184,9 +184,9 @@ export default function VhsProjectsArchive() {
     hoveredTape: -1,
     lifts: new Float32Array(TOTAL_TAPES),
     mx: typeof window !== "undefined" ? window.innerWidth * 0.5 : 640,
-    my: typeof window !== "undefined" ? window.innerHeight * 0.39 : 320,
+    my: typeof window !== "undefined" ? window.innerHeight * 0.35 : 300,
     curX: typeof window !== "undefined" ? window.innerWidth * 0.5 : 640,
-    curY: typeof window !== "undefined" ? window.innerHeight * 0.39 : 320,
+    curY: typeof window !== "undefined" ? window.innerHeight * 0.35 : 300,
     tiltX: 0,
     tiltY: 0,
     detailOpen: false,
@@ -202,6 +202,7 @@ export default function VhsProjectsArchive() {
     });
   }, []);
 
+  // Smooth vertical roll transition while sliding horizontally
   const swapCaptionLine = (
     maskEl: HTMLDivElement | null,
     text: string,
@@ -222,15 +223,18 @@ export default function VhsProjectsArchive() {
       return;
     }
 
+    const enterFrom = dir >= 0 ? "108%" : "-108%";
+    const exitTo = dir >= 0 ? "-108%" : "108%";
+
     nextSpan.animate(
-      [{ transform: `translateY(${dir * 105}%)` }, { transform: "translateY(0%)" }],
-      { duration: 650, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
+      [{ transform: `translateY(${enterFrom})` }, { transform: "translateY(0%)" }],
+      { duration: 680, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
     );
 
     prevSpans.forEach((el) => {
       const anim = el.animate(
-        [{ transform: "translateY(0%)" }, { transform: `translateY(${-dir * 105}%)` }],
-        { duration: 650, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
+        [{ transform: "translateY(0%)" }, { transform: `translateY(${exitTo})` }],
+        { duration: 680, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
       );
       anim.onfinish = () => el.remove();
     });
@@ -257,7 +261,7 @@ export default function VhsProjectsArchive() {
       lastTime = now;
       const st = stateRef.current;
 
-      const H = probeRef.current?.offsetHeight || 320;
+      const H = probeRef.current?.offsetHeight || 280;
       const isMobile = window.innerWidth <= 767;
       const ws = (H * 142) / 840;
       const d = (H * 474) / 900;
@@ -281,7 +285,7 @@ export default function VhsProjectsArchive() {
 
       const nextIdx = clampTarget(Math.round(st.s));
       if (nextIdx !== st.activeFilmIndex) {
-        const dir = st.T - st.s >= 0 ? 1 : -1;
+        const dir = nextIdx > st.activeFilmIndex ? 1 : -1;
         st.activeFilmIndex = nextIdx;
         setActiveIdx(nextIdx);
         swapCaptionLine(capTitleRef.current, FILMS[nextIdx].title, dir, "vh-cap-title");
@@ -309,7 +313,7 @@ export default function VhsProjectsArchive() {
       };
 
       const W = window.innerWidth;
-      const cy = window.innerHeight * (isMobile ? 0.4 : 0.39);
+      const cy = window.innerHeight * (isMobile ? 0.36 : 0.35);
       const settled = Math.abs(st.T - st.s) < 0.3 && !st.detailOpen;
       const onCover =
         settled &&
@@ -387,8 +391,8 @@ export default function VhsProjectsArchive() {
         const ringScale = st.detailOpen
           ? 0
           : smoothstep(Math.max(0, 1 - Math.abs(st.T - st.s) * 3));
-        const ringLeft = W / 2 - d / 2 - 4;
-        const ringTop = cy + H * 0.38;
+        const ringLeft = W / 2;
+        const ringTop = cy;
         playRingRef.current.style.transform = `translate3d(${ringLeft.toFixed(
           1
         )}px, ${ringTop.toFixed(1)}px, 0) scale(${ringScale.toFixed(3)})`;
@@ -602,7 +606,7 @@ export default function VhsProjectsArchive() {
         if (!st.dragging || st.detailOpen) return;
         const dx = e.clientX - st.dragStartX;
         if (Math.abs(dx) > 5) st.dragMoved = true;
-        const H = probeRef.current?.offsetHeight || 320;
+        const H = probeRef.current?.offsetHeight || 280;
         const ws = (H * 142) / 840;
         const gap = H * 0.04;
         st.T = clampTarget(st.dragStartT - dx / (ws + gap));
@@ -626,7 +630,7 @@ export default function VhsProjectsArchive() {
       onWheel={(e) => {
         const st = stateRef.current;
         if (st.detailOpen) return;
-        const H = probeRef.current?.offsetHeight || 320;
+        const H = probeRef.current?.offsetHeight || 280;
         const ws = (H * 142) / 840;
         const gap = H * 0.04;
         const delta =
@@ -650,8 +654,8 @@ export default function VhsProjectsArchive() {
           "--vh-serenity-deep": "#4a5f82",
           "--vh-rule": "rgba(23, 24, 33, 0.85)",
           "--vh-ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-          "--vh-H": "min(41vh, 29vw)",
-          "--vh-cy": "39%",
+          "--vh-H": "min(36vh, 26vw)",
+          "--vh-cy": "35%",
         } as React.CSSProperties
       }
     >
@@ -670,7 +674,7 @@ export default function VhsProjectsArchive() {
           font-family: "Inter Tight", system-ui, sans-serif;
           font-weight: 600;
           font-size: 10.5px;
-          line-height: 1;
+          line-height: 1.2;
           letter-spacing: 0.14em;
           text-transform: uppercase;
         }
@@ -699,17 +703,17 @@ export default function VhsProjectsArchive() {
           writing-mode: vertical-rl;
           font-family: "Noto Sans Devanagari", serif;
           font-weight: 800;
-          font-size: min(18vh, 12vw);
+          font-size: min(24vh, 15.5vw);
           line-height: 1.02;
           letter-spacing: 0.02em;
           color: transparent;
           -webkit-text-fill-color: transparent;
           background-image: radial-gradient(
               circle at 50% 50%,
-              rgba(74, 95, 130, 0.48) 0 36%,
+              rgba(74, 95, 130, 0.52) 0 36%,
               transparent 40%
             ),
-            linear-gradient(rgba(143, 163, 199, 0.25), rgba(232, 180, 184, 0.22));
+            linear-gradient(rgba(143, 163, 199, 0.28), rgba(232, 180, 184, 0.24));
           background-size: 3px 3px, 100% 100%;
           -webkit-background-clip: text;
           background-clip: text;
@@ -724,7 +728,7 @@ export default function VhsProjectsArchive() {
           background-color: #faf6f5;
           background-repeat: no-repeat;
           background-position: center center;
-          background-size: cover;
+          background-size: 114% 114%;
         }
         .vh-face::after {
           content: "";
@@ -748,8 +752,8 @@ export default function VhsProjectsArchive() {
         :global(.vh-cap-title) {
           font-family: "Inter Tight", system-ui, sans-serif;
           font-weight: 600;
-          font-size: clamp(24px, 3vw, 40px);
-          line-height: 1.08;
+          font-size: clamp(24px, 2.8vw, 38px);
+          line-height: 1.22;
           letter-spacing: -0.015em;
           color: #4a5f82;
           white-space: nowrap;
@@ -763,6 +767,7 @@ export default function VhsProjectsArchive() {
           font-family: "Inter Tight", system-ui, sans-serif;
           font-weight: 500;
           font-size: 10.5px;
+          line-height: 1.25;
           letter-spacing: 0.08em;
           color: #171821;
           text-transform: uppercase;
@@ -820,15 +825,15 @@ export default function VhsProjectsArchive() {
         }
         @media (max-width: 767px) {
           .vh-archive {
-            --vh-H: min(50vw, 32svh);
-            --vh-cy: 40%;
+            --vh-H: min(44vw, 28svh);
+            --vh-cy: 36%;
           }
           .vh-sanskrit {
-            font-size: 20vw;
-            opacity: 0.75;
+            font-size: 24vw;
+            opacity: 0.8;
           }
           :global(.vh-cap-title) {
-            font-size: 24px;
+            font-size: 23px;
           }
         }
       `}</style>
@@ -879,11 +884,11 @@ export default function VhsProjectsArchive() {
         </div>
       </header>
 
-      {/* Halftone Sanskrit Columns */}
-      <div className="vh-sanskrit left-[2.4vw] top-[13vh]" aria-hidden="true">
+      {/* Halftone Sanskrit Columns — shifted lower & larger */}
+      <div className="vh-sanskrit left-[2.2vw] top-[22vh]" aria-hidden="true">
         शिव
       </div>
-      <div className="vh-sanskrit right-[2.4vw] top-[9vh]" aria-hidden="true">
+      <div className="vh-sanskrit right-[2.2vw] top-[19vh]" aria-hidden="true">
         शक्ति
       </div>
 
@@ -962,38 +967,38 @@ export default function VhsProjectsArchive() {
         </div>
       </section>
 
-      {/* Play / Open Ring */}
+      {/* Play / Open Ring centered over active cover */}
       <button
         ref={playRingRef}
         type="button"
         onClick={() => openDetail(FILMS[activeIdx], activeIdx)}
         aria-label="Open project details"
         data-vh-cursor="btn"
-        className="fixed left-0 top-0 z-[22] -ml-[20px] -mt-[20px] flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[#4a5f82] bg-[#faf6f5]/90 shadow-sm"
+        className="fixed left-0 top-0 z-[22] -ml-[21px] -mt-[21px] flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#4a5f82] bg-[#faf6f5]/95 shadow-md"
       >
         <svg viewBox="0 0 12 12" className="ml-[2px] h-3 w-3 fill-[#4a5f82]" aria-hidden="true">
           <path d="M2 1L11 6 2 11Z" />
         </svg>
       </button>
 
-      {/* Caption */}
+      {/* Caption with smooth vertical scroll roll and space above timeline */}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed left-1/2 z-20 grid -translate-x-1/2 justify-items-center gap-[8px] text-center"
-        style={{ top: "calc(var(--vh-cy) + var(--vh-H) / 2 + 3.6vh)" }}
+        className="pointer-events-none fixed left-1/2 z-20 grid -translate-x-1/2 justify-items-center gap-[7px] text-center"
+        style={{ top: "calc(var(--vh-cy) + var(--vh-H) / 2 + 2.8vh)" }}
       >
         <div
           ref={capTitleRef}
-          className="relative flex min-h-[30px] w-[min(82vw,640px)] items-center justify-center overflow-hidden md:min-h-[44px]"
+          className="relative flex min-h-[34px] w-[min(82vw,640px)] items-center justify-center overflow-hidden md:min-h-[48px]"
         />
         <div
           ref={capSubRef}
-          className="relative flex min-h-[14px] w-[min(82vw,640px)] items-center justify-center overflow-hidden"
+          className="relative flex min-h-[16px] w-[min(82vw,640px)] items-center justify-center overflow-hidden"
         />
         <span className="h-[1px] w-[18px] bg-[#b5676d]" aria-hidden="true" />
         <div
           ref={capMetaRef}
-          className="relative flex min-h-[14px] w-[min(82vw,640px)] items-center justify-center overflow-hidden"
+          className="relative flex min-h-[16px] w-[min(82vw,640px)] items-center justify-center overflow-hidden"
         />
       </div>
 
@@ -1007,7 +1012,7 @@ export default function VhsProjectsArchive() {
         }}
         aria-label="Previous project"
         data-vh-cursor="btn"
-        className="fixed bottom-[128px] left-4 z-[25] flex h-[42px] w-[42px] items-center justify-center text-[#4a5f82] transition-transform duration-200 hover:scale-105 md:bottom-auto md:left-[calc(50%-min(20vw,260px)-21px)] md:top-[calc(var(--vh-cy)+var(--vh-H)/2+3.6vh+clamp(15px,1.5vw,22px)-21px)]"
+        className="fixed bottom-[132px] left-4 z-[25] flex h-[42px] w-[42px] items-center justify-center text-[#4a5f82] transition-transform duration-200 hover:scale-105 md:bottom-auto md:left-[calc(50%-min(20vw,260px)-21px)] md:top-[calc(var(--vh-cy)+var(--vh-H)/2+2.8vh+clamp(17px,1.6vw,24px)-21px)]"
       >
         <svg viewBox="0 0 24 12" className="h-3 w-6 fill-none stroke-current" strokeWidth="1.3">
           <path d="M6 1L1 6l5 5M1 6h23" />
@@ -1023,7 +1028,7 @@ export default function VhsProjectsArchive() {
         }}
         aria-label="Next project"
         data-vh-cursor="btn"
-        className="fixed bottom-[128px] right-4 z-[25] flex h-[42px] w-[42px] items-center justify-center text-[#4a5f82] transition-transform duration-200 hover:scale-105 md:bottom-auto md:left-[calc(50%+min(20vw,260px)-21px)] md:right-auto md:top-[calc(var(--vh-cy)+var(--vh-H)/2+3.6vh+clamp(15px,1.5vw,22px)-21px)]"
+        className="fixed bottom-[132px] right-4 z-[25] flex h-[42px] w-[42px] items-center justify-center text-[#4a5f82] transition-transform duration-200 hover:scale-105 md:bottom-auto md:left-[calc(50%+min(20vw,260px)-21px)] md:right-auto md:top-[calc(var(--vh-cy)+var(--vh-H)/2+2.8vh+clamp(17px,1.6vw,24px)-21px)]"
       >
         <svg viewBox="0 0 24 12" className="h-3 w-6 fill-none stroke-current" strokeWidth="1.3">
           <path d="M18 1l5 5-5 5M23 6H1" />
@@ -1042,7 +1047,7 @@ export default function VhsProjectsArchive() {
         aria-valuenow={Math.round(FILMS[activeIdx].yearPos)}
         tabIndex={0}
         data-vh-cursor="btn"
-        className="fixed inset-x-4 bottom-[54px] z-[25] h-[40px] md:inset-x-9 md:bottom-[60px]"
+        className="fixed inset-x-4 bottom-[52px] z-[25] h-[40px] md:inset-x-9 md:bottom-[58px]"
       >
         <div className="absolute inset-x-0 top-[12px] h-[1px] bg-[#4a5f82]/70" />
         {Array.from({ length: 17 }).map((_, i) => {
