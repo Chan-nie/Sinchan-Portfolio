@@ -2,1261 +2,1182 @@
 
 import { useEffect, useRef, useState } from "react";
 
-interface ProjectCase {
+interface VhsProject {
   id: string;
   title: string;
   subtitle: string;
-  yearPos: number;
-  yearLabel: string;
-  genre: string;
-  cta: string;
-  url: string;
+  year: string;
+  category: "WEB & 3D" | "AI & FULLSTACK" | "SYSTEMS";
+  stack: string;
+  durationOrScope: string;
+  synopsis: string;
+  liveUrl: string;
+  githubUrl: string;
   coverSrc: string;
   spineSrc: string;
-  problem: string;
-  whatIDid: string;
-  outcome: string;
 }
 
-const FILMS: ProjectCase[] = [
+const PROJECTS: VhsProject[] = [
   {
-    id: "creativecoding",
-    title: "Creative Coding",
-    subtitle: "KA PROJ · KHAN ACADEMY · ARCHIVAL CASE 06",
-    yearPos: 2022.4,
-    yearLabel: "2022",
-    genre: "CREATIVE CODING",
-    cta: "VIEW ARCHIVE",
-    url: "https://github.com/Chan-nie",
-    coverSrc: "./assets/creative-coding-cover.png",
-    spineSrc: "./assets/creative-coding-spine.png",
-    problem:
-      "Writeup coming soon — outline the visual/interactive experiment and the problem or aesthetic goal you set out to explore.",
-    whatIDid:
-      "Writeup coming soon — document the rendering/animation approach, shaders/canvas/motion logic, and iterations.",
-    outcome:
-      "Writeup coming soon — summarize what shipped and what you learned.",
+    id: "portfolio-v2",
+    title: "Personal Portfolio Website v2",
+    subtitle: "GSAP SCROLLYTELLING · THREE.JS · GEMINI AI",
+    year: "2025 – Present",
+    category: "WEB & 3D",
+    stack: "NEXT.JS · TAILWIND CSS · GSAP · THREE.JS · VITEST · PLAYWRIGHT",
+    durationOrScope: "GITHUB ACTIONS CI",
+    synopsis:
+      "Built a Next.js portfolio with GSAP scrollytelling, a Three.js particle field, and a Gemini-powered AI chat interface, backed by a Vitest and Playwright test suite wired into GitHub Actions CI.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/live-portfolio-cover.png",
+    spineSrc: "/assets/live-portfolio-spine-v1.png",
   },
   {
-    id: "spacemission",
-    title: "Space Mission Analysis Tool",
-    subtitle: "TEAM OF 3 · PYTHON + PANDAS · HAND-CODED, NO AI",
-    yearPos: 2023.6,
-    yearLabel: "2023",
-    genre: "PYTHON DATA CLI",
-    cta: "VIEW ON GITHUB",
-    url: "https://github.com/Chan-nie",
-    coverSrc: "./assets/space-mission-cover.png",
-    spineSrc: "./assets/space-mission-spine.png",
-    problem:
-      "Raw mission data is messy. We wanted a way to organize and filter it into clean, usable output without someone manually digging through it each time.",
-    whatIDid:
-      "Team of 3, built in Jupyter Notebook using Python. We split the work evenly where each person owned 10 numbered analysis tools, so a user could type in a number and get the corresponding clean output. I wrote analysis tools 1–10, plus the user login code, all hand-coded myself.",
-    outcome:
-      "A working tool where messy data goes in and structured output comes out on command. It's real evidence of my Python and data-handling skills and of working as part of an equal three-way split on a team.",
-  },
-  {
-    id: "hardwaresetup",
-    title: "Hardware Setup",
-    subtitle: "EYE RECOGNITION ACCESS SYSTEM · ARCHIVAL CASE 05",
-    yearPos: 2025.2,
-    yearLabel: "2025",
-    genre: "HARDWARE & SYSTEMS",
-    cta: "VIEW ARCHIVE",
-    url: "https://github.com/Chan-nie",
-    coverSrc: "./assets/hardware-setup-cover.png",
-    spineSrc: "./assets/hardware-setup-spine.png",
-    problem:
-      "Writeup coming soon — outline the hardware environment, wiring/setup constraints, and what problem this setup solved.",
-    whatIDid:
-      "Writeup coming soon — document your hands-on build steps, components, and configuration details.",
-    outcome:
-      "Writeup coming soon — summarize the resulting setup and what it enabled.",
-  },
-  {
-    id: "portfolio",
-    title: "Personal Portfolio Build",
-    subtitle: "CAPSTONE PORTFOLIO · EVIDENCE-FIRST ARCHITECTURE",
-    yearPos: 2025.8,
-    yearLabel: "2025",
-    genre: "FRONTEND & CAPSTONE",
-    cta: "OPEN PORTFOLIO SITE",
-    url: "https://github.com/Chan-nie/Sinchan-Portfolio",
-    coverSrc: "./assets/live-portfolio-cover.png",
-    spineSrc: "./assets/live-portfolio-spine.png",
-    problem:
-      'My old portfolio worked, but the writing was vague. Lines like "20+ certifications in Azure, GitHub, and web technologies" sounded impressive but proved nothing because no source, no way to check. So as a part of the capstone project, I wanted to show what, why and how did I do it. I needed to show my front-end claim.',
-    whatIDid:
-      'I went through the site line by line and cut anything that could describe anyone\'s project. Where I claimed a skill or cert, I named the actual source instead of just asserting it—for example, swapping the vague certifications line for the specific LinkedIn Learning path ("Explore a Career in Front-End Web Development"), which covers creating and deploying web pages, matching what the site itself demonstrates.',
-    outcome:
-      "The site now backs its own claims instead of just stating them. Next up is adding an AI assistant to help recruiters evaluate role fit, plus certification filtering.",
-  },
-  {
-    id: "safecart",
-    title: "SafeCart",
-    subtitle: "TEAM OF 3 · REACT, FIREBASE, ANTHROPIC VISION API",
-    yearPos: 2026.3,
-    yearLabel: "2026",
-    genre: "REACT + FIREBASE + AI",
-    cta: "OPEN SAFECART",
-    url: "https://github.com/Chan-nie",
-    coverSrc: "./assets/safecart-cover.png",
-    spineSrc: "./assets/safecart-spine.png",
-    problem:
-      "People with health conditions or food allergies often have to spend time checking ingredient lists and nutrition labels before buying a product. The information is there, but it is not always easy to understand quickly, especially while shopping.",
-    whatIDid:
-      "Team of 3, built as a web application using React, Firebase, and AI-powered analysis. We worked together on the overall product, with each person contributing to different parts of the app. I was involved in the design, frontend development, Firebase integration, and implementing features that provide personalized recommendations based on a user's health conditions and allergies. Users can select conditions like Diabetes, High Cholesterol, and Hypertension, along with allergies such as Dairy, Gluten, and Nuts, and receive tailored product insights.",
-    outcome:
-      "A working prototype that turns product information into clear, personalized guidance. Instead of manually checking every ingredient and nutrition label, users receive simple recommendations and warnings based on their profile. The project gave me experience working in a team while combining frontend development, databases, AI integration, and user-centered design to solve a real-world problem.",
+    id: "portfolio-v1",
+    title: "Portfolio Website v1",
+    subtitle: "HAND-CRAFTED STATIC ARCHIVE",
+    year: "2025",
+    category: "WEB & 3D",
+    stack: "HTML · CSS",
+    durationOrScope: "PERSONAL ARCHIVE",
+    synopsis:
+      "A personal portfolio website designed and built from scratch using HTML and CSS to showcase early projects, achievements, and skills.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/live-portfolio-cover-v1.png",
+    spineSrc: "/assets/live-portfolio-spine-v1.png",
   },
   {
     id: "connectify",
     title: "Connectify",
-    subtitle: "SEMESTER TEAM PROJECT (3 PEOPLE) · BUILT VIA LOVABLE AI",
-    yearPos: 2026.7,
-    yearLabel: "2026",
-    genre: "PRODUCT & PROMPTING",
-    cta: "OPEN CONNECTIFY",
-    url: "https://github.com/Chan-nie",
-    coverSrc: "./assets/connectify-cover.png",
-    spineSrc: "./assets/connectify-spine.png",
-    problem:
-      "Most matching apps connect people who are already sharing the same interests and with same background. That keeps people in the same social bubble with no real exposure to difference. As a part of my semester project, my team (2 others) and I wanted to build something that pushed against matching people across different interests and backgrounds, not just similar ones.",
-    whatIDid:
-      "This was a last-minute team project. My role was frontend but built through Lovable AI rather than hand coded. I built through prompting and iteration and prompted it to fix bugs. I didn't write or edit the underlying code directly.",
-    outcome:
-      "Connectify is a web app that helps users track how varied their connections are, instead of optimizing for sameness. It sits in my portfolio as secondary work, framed honestly as product-and-prompting work rather than hand-coded frontend, since that's what happened.",
+    subtitle: "BFS GRAPH MATCHING · DUAL SCORING MODES",
+    year: "Mar 2026 – May 2026",
+    category: "AI & FULLSTACK",
+    stack: "NODE.JS · EXPRESS · CUSTOM DESIGN SYSTEM",
+    durationOrScope: "SIMILARITY & DIVERSITY SCORING",
+    synopsis:
+      "Friendship-matching app with dual scoring modes for similarity and diversity, using BFS graph traversal to map connections with custom scoring formulas, a Node.js/Express backend, and a custom design system built from scratch.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/connectify-cover.png",
+    spineSrc: "/assets/connectify-spine.png",
+  },
+  {
+    id: "safecart",
+    title: "SafeCart",
+    subtitle: "OCR INGREDIENT & DANGER SCORING SCANNER",
+    year: "Feb 2026 – May 2026",
+    category: "AI & FULLSTACK",
+    stack: "REACT · FIREBASE · ANTHROPIC VISION API · TESSERACT.JS",
+    durationOrScope: "FOOD SAFETY SCANNER",
+    synopsis:
+      "Food safety scanner that scans ingredient labels and flags danger levels using the Anthropic Vision API for ingredient recognition, OCR via Tesseract.js for label reading, and a custom danger scoring system built with React and Firebase.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/safecart-cover.png",
+    spineSrc: "/assets/connectify-spine.png",
+  },
+  {
+    id: "eye-recognition",
+    title: "Eye Recognition Access System",
+    subtitle: "ESP32-CAM · ARDUINO UNO · OLED ACCESS CONTROL",
+    year: "May 2025",
+    category: "SYSTEMS",
+    stack: "ESP32-CAM · ARDUINO UNO · OLED · SOFTWARESERIAL",
+    durationOrScope: "SEMESTER 2 ELECTRONICS PROJECT",
+    synopsis:
+      "Team-based access control system where ESP32-CAM captures a live eye image, encodes Base64, runs fuzzy matching, sends MATCHED or UNMATCHED to Arduino Uno over SoftwareSerial, and displays access status on an OLED screen.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/hardware-setup-cover.png",
+    spineSrc: "/assets/hardware-setup-spine.png",
+  },
+  {
+    id: "space-mission-cli",
+    title: "Space Mission Analysis Tool",
+    subtitle: "30-MISSION DATASET EXPLORER & VISUALIZER",
+    year: "Sep 2023 – Dec 2023",
+    category: "SYSTEMS",
+    stack: "PYTHON · PANDAS · MATPLOTLIB · JUPYTER NOTEBOOK · GIT",
+    durationOrScope: "CLI DATA & LAUNCH ANALYTICS",
+    synopsis:
+      "Python command-line tool for exploring and visualizing a 30-mission dataset with Pandas filtering and Matplotlib charts, revisited with version control and software documentation.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/space-mission-cover.png",
+    spineSrc: "/assets/space-mission-spine.png",
+  },
+  {
+    id: "khan-academy-projects",
+    title: "Khan Academy Projects",
+    subtitle: "EARLY HTML · CSS · JS MINI-EXPERIMENTS",
+    year: "2020",
+    category: "WEB & 3D",
+    stack: "HTML · CSS · JAVASCRIPT",
+    durationOrScope: "FOUNDATIONAL SKETCHES",
+    synopsis:
+      "Early interactive mini-projects and coding sketches created while learning HTML, CSS, and JavaScript fundamentals.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/creative-coding-cover.png",
+    spineSrc: "/assets/creative-coding-spine.png",
   },
 ];
 
-const TOTAL_TAPES = FILMS.length; // 6 tapes (0..5)
-const MIN_YEAR = 2022;
-const MAX_YEAR = 2026;
+const CATEGORIES = [
+  { key: "ALL", label: "ALL" },
+  { key: "WEB & 3D", label: "WEB & 3D" },
+  { key: "AI & FULLSTACK", label: "AI & FULLSTACK" },
+  { key: "SYSTEMS", label: "SYSTEMS" },
+] as const;
 
-const INK_SPECS: [number, number, number][] = [
-  [150, 330, 0],
-  [340, 600, 120],
-  [250, 120, 220],
-  [90, 760, 300],
-  [400, 250, 360],
-  [260, 860, 420],
-  [230, 470, 180],
+const INK_BLOBS = [
+  { cx: 150, cy: 330, delay: 0 },
+  { cx: 340, cy: 600, delay: 120 },
+  { cx: 250, cy: 120, delay: 220 },
+  { cx: 90, cy: 760, delay: 300 },
+  { cx: 400, cy: 250, delay: 360 },
+  { cx: 260, cy: 860, delay: 420 },
+  { cx: 230, cy: 470, delay: 180 },
 ];
 
-function clampTarget(val: number) {
-  return Math.max(0, Math.min(TOTAL_TAPES - 1, val));
+const N = PROJECTS.length;
+const TOTAL_TAPES = N * 3;
+const EASE_OUT = "cubic-bezier(.2,.8,.2,1)";
+const EASE_SHEET = "cubic-bezier(.76,0,.18,1)";
+
+function smoothstep(x: number) {
+  return x * x * (3 - 2 * x);
 }
 
-function smoothstep(t: number) {
-  const c = Math.max(0, Math.min(1, t));
-  return c * c * (3 - 2 * c);
+function stepB(r: number) {
+  if (Math.abs(r) < 1) {
+    return (r + Math.sin(Math.PI * r) / Math.PI) / 2;
+  }
+  return r > 0 ? 0.5 : -0.5;
 }
 
 export default function VhsProjectsArchive() {
-  const probeRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const tapeRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const spRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const cvRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const spineShadeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const coverShadeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const coverFaceRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const titleMaskRef = useRef<HTMLDivElement | null>(null);
+  const subMaskRef = useRef<HTMLDivElement | null>(null);
+  const yearMaskRef = useRef<HTMLDivElement | null>(null);
   const playRingRef = useRef<HTMLButtonElement | null>(null);
-  const timelineRef = useRef<HTMLDivElement | null>(null);
-  const timelineDotRef = useRef<HTMLDivElement | null>(null);
+
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const indicatorRef = useRef<HTMLDivElement | null>(null);
+
   const cursorRef = useRef<HTMLDivElement | null>(null);
   const detailRef = useRef<HTMLDivElement | null>(null);
-  const circleRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const blobRefs = useRef<(SVGCircleElement | null)[]>([]);
 
-  const capTitleRef = useRef<HTMLDivElement | null>(null);
-  const capSubRef = useRef<HTMLDivElement | null>(null);
-  const capMetaRef = useRef<HTMLDivElement | null>(null);
-
-  const [activeIdx, setActiveIdx] = useState(1);
-  const [detailFilm, setDetailFilm] = useState<ProjectCase | null>(null);
-  const [detailVisible, setDetailVisible] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(3);
+  const [detailProject, setDetailProject] = useState<VhsProject>(PROJECTS[3]);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   const stateRef = useRef({
-    s: 1,
-    T: 1,
-    activeFilmIndex: 1,
-    dotYear: FILMS[1].yearPos,
+    s: 3 + N,
+    T: 3 + N,
+    hover: -1,
+    active: 3,
+    lifts: new Float32Array(TOTAL_TAPES),
+    mx: -999,
+    my: -999,
+    cx: -999,
+    cy: -999,
+    pointerInsideSection: false,
+    tiltX: 0,
+    tiltY: 0,
+    onCover: false,
+    overBtn: false,
+    isOpen: false,
     dragging: false,
     dragMoved: false,
     dragStartX: 0,
-    dragStartT: 1,
-    hoveredTape: -1,
-    lifts: new Float32Array(TOTAL_TAPES),
-    mx: typeof window !== "undefined" ? window.innerWidth * 0.5 : 640,
-    my: typeof window !== "undefined" ? window.innerHeight * 0.35 : 300,
-    curX: typeof window !== "undefined" ? window.innerWidth * 0.5 : 640,
-    curY: typeof window !== "undefined" ? window.innerHeight * 0.35 : 300,
-    tiltX: 0,
-    tiltY: 0,
-    detailOpen: false,
-    wheelTimer: undefined as number | undefined,
+    dragStartT: 3 + N,
+    wheelTimer: 0 as number | undefined,
+    H: 360,
+    ws: 61,
+    d: 190,
+    gap: 11,
   });
 
   useEffect(() => {
-    FILMS.forEach((f) => {
-      const cImg = new Image();
-      cImg.src = f.coverSrc;
-      const sImg = new Image();
-      sImg.src = f.spineSrc;
+    const uniqueAssets = new Set<string>();
+    PROJECTS.forEach((p) => {
+      uniqueAssets.add(p.coverSrc);
+      uniqueAssets.add(p.spineSrc);
+    });
+    uniqueAssets.forEach((src) => {
+      const img = new Image();
+      img.src = src;
     });
   }, []);
 
-  // Smooth vertical roll transition while sliding horizontally
+  const syncTabIndicator = (projectIndex: number) => {
+    const cat = PROJECTS[projectIndex].category;
+    const tabIndex = CATEGORIES.findIndex((c) => c.key === cat);
+    const btn = tabRefs.current[tabIndex];
+    const ind = indicatorRef.current;
+    if (btn && ind) {
+      ind.style.width = `${btn.offsetWidth}px`;
+      ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+    }
+  };
+
+  useEffect(() => {
+    syncTabIndicator(activeIdx);
+    const onResize = () => syncTabIndicator(stateRef.current.active);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [activeIdx]);
+
   const swapCaptionLine = (
-    maskEl: HTMLDivElement | null,
+    container: HTMLDivElement | null,
     text: string,
     dir: number,
     className: string
   ) => {
-    if (!maskEl) return;
+    if (!container) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const prevSpans = Array.from(maskEl.querySelectorAll<HTMLElement>("[data-cap]"));
-    const nextSpan = document.createElement("span");
-    nextSpan.dataset.cap = "1";
-    nextSpan.className = className;
-    nextSpan.textContent = text;
-    maskEl.appendChild(nextSpan);
+    const existing = Array.from(container.children) as HTMLElement[];
+
+    const incoming = document.createElement("span");
+    incoming.textContent = text;
+    incoming.className = className;
+    container.appendChild(incoming);
 
     if (reduced) {
-      prevSpans.forEach((el) => el.remove());
+      existing.forEach((el) => el.remove());
       return;
     }
 
-    const enterFrom = dir >= 0 ? "108%" : "-108%";
-    const exitTo = dir >= 0 ? "-108%" : "108%";
-
-    nextSpan.animate(
-      [{ transform: `translateY(${enterFrom})` }, { transform: "translateY(0%)" }],
-      { duration: 680, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
+    const d = dir >= 0 ? 1 : -1;
+    incoming.animate(
+      [
+        { transform: `translateY(${d * 105}%)` },
+        { transform: "translateY(0%)" },
+      ],
+      { duration: 650, easing: EASE_OUT, fill: "both" }
     );
 
-    prevSpans.forEach((el) => {
-      const anim = el.animate(
-        [{ transform: "translateY(0%)" }, { transform: `translateY(${exitTo})` }],
-        { duration: 680, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
+    existing.forEach((oldEl) => {
+      if (oldEl.dataset.leaving === "1") return;
+      oldEl.dataset.leaving = "1";
+      oldEl.style.position = "absolute";
+      oldEl.style.inset = "0";
+      const anim = oldEl.animate(
+        [
+          { transform: "translateY(0%)" },
+          { transform: `translateY(${-d * 105}%)` },
+        ],
+        { duration: 650, easing: EASE_OUT, fill: "both" }
       );
-      anim.onfinish = () => el.remove();
+      anim.onfinish = () => oldEl.remove();
     });
   };
 
-  useEffect(() => {
-    swapCaptionLine(capTitleRef.current, FILMS[1].title, 1, "vh-cap-title");
-    swapCaptionLine(capSubRef.current, FILMS[1].subtitle, 1, "vh-lbl vh-cap-sub");
+  const triggerCaptionUpdate = (nextIdx: number, dir: number) => {
+    const p = PROJECTS[nextIdx];
+    setActiveIdx(nextIdx);
+    syncTabIndicator(nextIdx);
     swapCaptionLine(
-      capMetaRef.current,
-      `${FILMS[1].yearLabel} — ${FILMS[1].genre}`,
-      1,
-      "vh-cap-meta"
+      titleMaskRef.current,
+      p.title,
+      dir,
+      "block font-serif text-[24px] leading-[1.12] tracking-[-0.01em] text-[#1E1B3A] md:text-[31px]"
     );
+    swapCaptionLine(
+      subMaskRef.current,
+      p.subtitle,
+      dir,
+      "block text-[9px] font-medium uppercase leading-none tracking-[0.09em] text-[#A8C7FA] md:text-[10.5px]"
+    );
+    swapCaptionLine(
+      yearMaskRef.current,
+      `${p.year} · ${p.stack}`,
+      dir,
+      "block text-[9px] font-medium uppercase leading-none tracking-[0.08em] text-[#E8B4B8] md:text-[11px]"
+    );
+  };
+
+  useEffect(() => {
+    const p = PROJECTS[stateRef.current.active];
+    if (titleMaskRef.current) {
+      titleMaskRef.current.innerHTML = `<span class="block font-serif text-[24px] leading-[1.12] tracking-[-0.01em] text-[#1E1B3A] md:text-[31px]">${p.title}</span>`;
+    }
+    if (subMaskRef.current) {
+      subMaskRef.current.innerHTML = `<span class="block text-[9px] font-medium uppercase leading-none tracking-[0.09em] text-[#A8C7FA] md:text-[10.5px]">${p.subtitle}</span>`;
+    }
+    if (yearMaskRef.current) {
+      yearMaskRef.current.innerHTML = `<span class="block text-[9px] font-medium uppercase leading-none tracking-[0.08em] text-[#E8B4B8] md:text-[11px]">${p.year} · ${p.stack}</span>`;
+    }
   }, []);
 
   useEffect(() => {
-    let rafId = 0;
-    let lastTime = performance.now();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      const st = stateRef.current;
-
-      const H = probeRef.current?.offsetHeight || 280;
-      const isMobile = window.innerWidth <= 767;
+    const measure = () => {
+      const mobile = window.innerWidth <= 767;
+      const H = mobile
+        ? Math.min(window.innerWidth * 0.56, window.innerHeight * 0.38)
+        : Math.min(window.innerHeight * 0.42, window.innerWidth * 0.22);
       const ws = (H * 142) / 840;
       const d = (H * 474) / 900;
-      const gap = H * 0.04;
-      const U = isMobile ? H * 1.15 : H * 1.45;
-      const P = 1400;
+      const gap = H * 0.035;
 
-      document.documentElement.style.setProperty("--vh-ws", `${ws.toFixed(2)}px`);
-      document.documentElement.style.setProperty("--vh-d", `${d.toFixed(2)}px`);
+      const st = stateRef.current;
+      st.H = H;
+      st.ws = ws;
+      st.d = d;
+      st.gap = gap;
 
-      if (!st.dragging) {
-        st.T = clampTarget(st.T);
+      if (stageRef.current) {
+        stageRef.current.style.setProperty("--H", `${H}px`);
+        stageRef.current.style.setProperty("--ws", `${ws}px`);
+        stageRef.current.style.setProperty("--d", `${d}px`);
       }
+      if (sectionRef.current) {
+        sectionRef.current.style.setProperty("--H", `${H}px`);
+        sectionRef.current.style.setProperty("--d", `${d}px`);
+      }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
-      if (reduced) {
+  useEffect(() => {
+    let raf = 0;
+    let prev = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - prev) / 1000, 0.05);
+      prev = now;
+      const st = stateRef.current;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const k = reduced ? 60 : st.dragging ? 18 : 5.2;
+      const diff = st.T - st.s;
+      if (Math.abs(diff) < 1e-4) {
         st.s = st.T;
       } else {
-        const k = st.dragging ? 18 : 5.2;
-        st.s += (st.T - st.s) * (1 - Math.exp(-k * dt));
+        st.s += diff * (1 - Math.exp(-k * dt));
       }
 
-      const nextIdx = clampTarget(Math.round(st.s));
-      if (nextIdx !== st.activeFilmIndex) {
-        const dir = nextIdx > st.activeFilmIndex ? 1 : -1;
-        st.activeFilmIndex = nextIdx;
-        setActiveIdx(nextIdx);
-        swapCaptionLine(capTitleRef.current, FILMS[nextIdx].title, dir, "vh-cap-title");
-        swapCaptionLine(capSubRef.current, FILMS[nextIdx].subtitle, dir, "vh-lbl vh-cap-sub");
-        swapCaptionLine(
-          capMetaRef.current,
-          `${FILMS[nextIdx].yearLabel} — ${FILMS[nextIdx].genre}`,
-          dir,
-          "vh-cap-meta"
-        );
+      if (st.s > N * 4 || st.s < -N * 2) {
+        const shift = Math.round((st.s - N) / N) * N;
+        st.s -= shift;
+        st.T -= shift;
+        st.dragStartT -= shift;
       }
 
-      const maxU = 3 * U;
-      const steps = Math.ceil(maxU / 2) + 1;
-      const XS = new Float32Array(steps);
-      let acc = 0;
-      for (let i = 1; i < steps; i++) {
-        const uVal = i * 2;
-        acc += 2 / (1 + Math.pow(uVal / U, 1.6));
-        XS[i] = acc;
+      const nearestIdx = ((Math.round(st.s) % N) + N) % N;
+      if (nearestIdx !== st.active) {
+        const dir = st.T - st.s >= 0 ? 1 : -1;
+        st.active = nearestIdx;
+        triggerCaptionUpdate(nearestIdx, dir);
       }
-      const xsc = (uVal: number) => {
-        const idx = Math.min(steps - 1, Math.floor(Math.abs(uVal) / 2));
-        return Math.sign(uVal) * XS[idx];
-      };
 
-      const W = window.innerWidth;
-      const cy = window.innerHeight * (isMobile ? 0.36 : 0.35);
-      const settled = Math.abs(st.T - st.s) < 0.3 && !st.detailOpen;
-      const onCover =
-        settled &&
-        Math.abs(st.mx - W / 2) < 0.55 * d &&
-        Math.abs(st.my - cy) < 0.55 * H;
+      const secRect = sectionRef.current?.getBoundingClientRect();
+      const W = secRect?.width || window.innerWidth;
+      const cy = secRect ? secRect.top + secRect.height / 2 : window.innerHeight / 2;
 
-      let targetTiltY = ((st.mx - W / 2) / W) * 4;
-      let targetTiltX = 0;
-      if (onCover) {
-        targetTiltY = ((st.mx - W / 2) / (0.55 * d)) * 7;
-        targetTiltX = -((st.my - cy) / (H / 2)) * 4;
-      }
+      const overCoverZone =
+        st.pointerInsideSection &&
+        !st.isOpen &&
+        Math.abs(st.T - st.s) < 0.3 &&
+        Math.abs(st.mx - W / 2) < 0.55 * st.d &&
+        Math.abs(st.my - cy) < 0.55 * st.H;
+
+      st.onCover = overCoverZone;
+
+      const targetTiltY = overCoverZone
+        ? ((st.mx - W / 2) / (0.55 * st.d)) * 9
+        : st.pointerInsideSection
+        ? ((st.mx - W / 2) / W) * 5
+        : 0;
+      const targetTiltX = overCoverZone ? -((st.my - cy) / (st.H / 2)) * 6 : 0;
+
       const tiltEase = reduced ? 1 : 1 - Math.exp(-7 * dt);
       st.tiltY += (targetTiltY - st.tiltY) * tiltEase;
       st.tiltX += (targetTiltX - st.tiltX) * tiltEase;
 
-      let settledOnCenter = false;
-      let hoveringSpine = false;
+      const maxVisibleOffset = 3.65 * (st.ws + st.gap) + 0.6 * st.d;
+      const liftEase = reduced ? 1 : 1 - Math.exp(-12 * dt);
 
       for (let v = 0; v < TOTAL_TAPES; v++) {
-        const tapeEl = tapeRefs.current[v];
-        if (!tapeEl) continue;
+        const el = tapeRefs.current[v];
+        if (!el) continue;
 
-        const r = v - st.s;
+        let r = (v - st.s) % TOTAL_TAPES;
+        if (r > TOTAL_TAPES / 2) r -= TOTAL_TAPES;
+        if (r < -TOTAL_TAPES / 2) r += TOTAL_TAPES;
+
+        const x = r * (st.ws + st.gap) + (st.d - st.ws + 1.6 * st.gap) * stepB(r);
+
+        if (Math.abs(x) > maxVisibleOffset || Math.abs(x) > W / 2 + 1.5 * st.d) {
+          el.style.visibility = "hidden";
+          continue;
+        }
+        el.style.visibility = "visible";
+
         const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
-        const B =
-          Math.abs(r) < 1
-            ? (r + Math.sin(Math.PI * r) / Math.PI) / 2
-            : Math.sign(r) * 0.5;
-        const u = r * (ws + gap) + (d - ws + 1.4 * gap) * B;
+        const liftTarget = st.hover === v && Math.abs(r) > 0.5 ? 1 : 0;
+        st.lifts[v] += (liftTarget - st.lifts[v]) * liftEase;
+        const lift = st.lifts[v];
 
-        tapeEl.style.display = "";
-
-        const wantLift = st.hoveredTape === v && Math.abs(r) > 0.5 ? 1 : 0;
-        st.lifts[v] +=
-          (wantLift - st.lifts[v]) * (reduced ? 1 : 1 - Math.exp(-12 * dt));
-        if (wantLift && !st.detailOpen) hoveringSpine = true;
-
-        const sc = 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
-        const k = 1 / sc;
-        const z = P * (1 - k) + o * H * 0.08;
-        const x = xsc(u) * k;
-        const y =
-          (H * 0.5 * (1 - sc) * 0.38 + o * H * 0.01 - st.lifts[v] * H * 0.045) * k;
-
-        const rotY =
-          Math.sign(u) * Math.min(1, Math.abs(u) / U) * 24 * (1 - o) -
-          90 * o +
-          st.tiltY * o;
+        const rotY = -90 * o + st.tiltY * o;
         const rotX = st.tiltX * o;
+        const rotZ = -4.5 * o;
+        const tz = o * 0.2 * st.H;
+        const ty = -o * 0.025 * st.H - lift * 0.045 * st.H;
 
-        tapeEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(
+        el.style.transform = `translate3d(${x.toFixed(2)}px, ${ty.toFixed(
           2
-        )}px, ${z.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(
+        )}px, ${tz.toFixed(2)}px) rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(
           2
-        )}deg)`;
-        tapeEl.style.zIndex = String(Math.round(3000 + z));
+        )}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        el.style.zIndex = String(Math.round(100 - Math.abs(r) * 4));
 
-        const spEl = spRefs.current[v];
-        const cvEl = cvRefs.current[v];
-        if (spEl) {
-          spEl.style.setProperty(
-            "--shade",
-            Math.min(0.52, o * 0.45 + (1 - sc) * 0.28).toFixed(3)
-          );
-        }
-        if (cvEl) {
-          cvEl.style.setProperty("--shade", ((1 - o) * 0.78).toFixed(3));
-        }
-
-        if (Math.abs(r) < 0.25 && settled) settledOnCenter = true;
+        const spShade = spineShadeRefs.current[v];
+        if (spShade) spShade.style.opacity = (o * 0.55).toFixed(3);
+        const cvShade = coverShadeRefs.current[v];
+        if (cvShade) cvShade.style.opacity = ((1 - o) * 0.5).toFixed(3);
       }
 
       if (playRingRef.current) {
-        const ringScale = st.detailOpen
+        const ringScale = st.isOpen
           ? 0
           : smoothstep(Math.max(0, 1 - Math.abs(st.T - st.s) * 3));
-        const ringLeft = W / 2;
-        const ringTop = cy;
-        playRingRef.current.style.transform = `translate3d(${ringLeft.toFixed(
-          1
-        )}px, ${ringTop.toFixed(1)}px, 0) scale(${ringScale.toFixed(3)})`;
-        playRingRef.current.style.opacity = ringScale > 0.02 ? "1" : "0";
-        playRingRef.current.style.pointerEvents =
-          ringScale > 0.5 && !st.detailOpen ? "auto" : "none";
+        playRingRef.current.style.transform = `translate(-50%, -50%) scale(${ringScale.toFixed(
+          3
+        )})`;
       }
 
-      if (timelineDotRef.current) {
-        const floorIdx = clampTarget(Math.floor(st.s));
-        const ceilIdx = clampTarget(floorIdx + 1);
-        const frac = Math.max(0, Math.min(1, st.s - floorIdx));
-        const yA = FILMS[floorIdx].yearPos;
-        const yB = FILMS[ceilIdx].yearPos;
-        const targetYear = yA + (yB - yA) * frac;
-
-        if (Math.abs(targetYear - st.dotYear) > 6 || reduced) {
-          st.dotYear = targetYear;
+      const cur = cursorRef.current;
+      if (cur) {
+        if (!st.pointerInsideSection) {
+          cur.style.opacity = "0";
         } else {
-          st.dotYear += (targetYear - st.dotYear) * (1 - Math.exp(-14 * dt));
+          cur.style.opacity = "1";
+          const curEase = reduced ? 1 : 1 - Math.exp(-16 * dt);
+          if (st.cx < -500) {
+            st.cx = st.mx;
+            st.cy = st.my;
+          } else {
+            st.cx += (st.mx - st.cx) * curEase;
+            st.cy += (st.my - st.cy) * curEase;
+          }
+          cur.style.transform = `translate3d(${st.cx.toFixed(1)}px, ${st.cy.toFixed(
+            1
+          )}px, 0)`;
+
+          const isSpineHover = !st.isOpen && !st.onCover && st.hover !== -1;
+          cur.dataset.state =
+            !st.isOpen && st.onCover
+              ? "open"
+              : isSpineHover
+              ? "spine"
+              : st.overBtn
+              ? "btn"
+              : "default";
         }
-        const pct =
-          Math.max(0, Math.min(1, (st.dotYear - MIN_YEAR) / (MAX_YEAR - MIN_YEAR))) *
-          100;
-        timelineDotRef.current.style.left = `${pct.toFixed(2)}%`;
       }
 
-      if (cursorRef.current) {
-        const curEase = reduced ? 1 : 1 - Math.exp(-16 * dt);
-        st.curX += (st.mx - st.curX) * curEase;
-        st.curY += (st.my - st.curY) * curEase;
-        cursorRef.current.style.transform = `translate3d(${st.curX.toFixed(
-          1
-        )}px, ${st.curY.toFixed(1)}px, 0)`;
-
-        const hitEl = document.elementFromPoint(st.mx, st.my);
-        const overBtn = Boolean(
-          hitEl?.closest('[data-vh-cursor="btn"], a, button')
-        );
-        const overCover = Boolean(hitEl?.closest(".vh-cv"));
-
-        cursorRef.current.classList.toggle(
-          "is-open",
-          !st.detailOpen && (onCover || (settledOnCenter && overCover))
-        );
-        cursorRef.current.classList.toggle(
-          "is-spine",
-          !st.detailOpen && !onCover && hoveringSpine
-        );
-        cursorRef.current.classList.toggle(
-          "is-btn",
-          !st.detailOpen && !onCover && overBtn
-        );
-      }
-
-      rafId = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
-  const openDetail = (film: ProjectCase, tapeIdx?: number) => {
+  const openDetail = () => {
     const st = stateRef.current;
-    if (st.detailOpen) return;
-    st.detailOpen = true;
-    const targetIdx =
-      typeof tapeIdx === "number"
-        ? clampTarget(tapeIdx)
-        : clampTarget(Math.round(st.T));
-    st.T = targetIdx;
-    st.s = targetIdx;
-    setActiveIdx(targetIdx);
-    setDetailFilm(film);
-    setDetailVisible(true);
+    if (st.isOpen) return;
+    st.T = Math.round(st.T);
+    st.s = st.T;
+    st.isOpen = true;
+    setIsDetailOpen(true);
 
-    requestAnimationFrame(() => {
-      const sheet = detailRef.current;
-      if (!sheet) return;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const proj = PROJECTS[st.active];
+    setDetailProject(proj);
 
-      const cvRect = cvRefs.current[targetIdx]?.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const topInset = cvRect ? Math.max(0, cvRect.top) : 120;
-      const rightInset = cvRect ? Math.max(0, vw - cvRect.right) : 400;
-      const bottomInset = cvRect ? Math.max(0, vh - cvRect.bottom) : 120;
-      const leftInset = cvRect ? Math.max(0, cvRect.left) : 400;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dialog = detailRef.current;
+    if (!dialog) return;
 
-      sheet.animate(
+    let activeV = st.active + N;
+    let bestDist = Infinity;
+    for (let v = 0; v < TOTAL_TAPES; v++) {
+      const dist = Math.abs(v - st.s);
+      if (dist < bestDist) {
+        bestDist = dist;
+        activeV = v;
+      }
+    }
+
+    const rect = coverFaceRefs.current[activeV]?.getBoundingClientRect();
+
+    blobRefs.current.forEach((b) => b?.setAttribute("r", reduced ? "720" : "0"));
+
+    dialog.style.visibility = "visible";
+
+    if (rect && !reduced) {
+      const top = Math.max(0, rect.top);
+      const left = Math.max(0, rect.left);
+      const right = Math.max(0, window.innerWidth - rect.right);
+      const bottom = Math.max(0, window.innerHeight - rect.bottom);
+
+      dialog.style.transformOrigin = `${rect.left + rect.width / 2}px ${
+        rect.top + rect.height / 2
+      }px`;
+
+      dialog.animate(
         [
           {
-            clipPath: `inset(${topInset}px ${rightInset}px ${bottomInset}px ${leftInset}px round 3px)`,
+            clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`,
+            transform: "rotate(-4.5deg)",
           },
-          { clipPath: "inset(0px 0px 0px 0px round 0px)" },
+          {
+            clipPath: "inset(0px 0px 0px 0px round 0px)",
+            transform: "rotate(0deg)",
+          },
         ],
+        { duration: 1050, easing: EASE_SHEET, fill: "both" }
+      );
+    } else {
+      dialog.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
+      dialog.style.transform = "rotate(0deg)";
+    }
+
+    const lines = dialog.querySelectorAll<HTMLElement>("[data-detail-line]");
+    lines.forEach((line, idx) => {
+      if (reduced) {
+        line.style.transform = "translateY(0%)";
+        return;
+      }
+      line.animate(
+        [{ transform: "translateY(110%)" }, { transform: "translateY(0%)" }],
         {
-          duration: reduced ? 1 : 1050,
-          easing: "cubic-bezier(0.76, 0, 0.18, 1)",
+          duration: 900,
+          delay: 620 + idx * 75,
+          easing: EASE_OUT,
           fill: "both",
         }
       );
-
-      sheet.querySelectorAll<HTMLElement>(".vh-line-inner").forEach((line, i) => {
-        line.animate(
-          [{ transform: "translateY(110%)" }, { transform: "translateY(0%)" }],
-          {
-            duration: reduced ? 1 : 900,
-            delay: reduced ? 0 : 620 + i * 75,
-            easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
-            fill: "both",
-          }
-        );
-      });
-
-      circleRefs.current.forEach((circle, i) => {
-        if (!circle) return;
-        const delayMs = INK_SPECS[i][2];
-        const anim = circle.animate([{ r: "0" }, { r: "720" }], {
-          duration: reduced ? 1 : 1250,
-          delay: reduced ? 0 : 520 + delayMs,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-          fill: "both",
-        });
-        if (reduced) anim.currentTime = 5000;
-      });
     });
+
+    if (!reduced) {
+      const start = performance.now() + 520;
+      const animateBlobs = (now: number) => {
+        if (!stateRef.current.isOpen) return;
+        const elapsed = now - start;
+        INK_BLOBS.forEach((blob, idx) => {
+          const circle = blobRefs.current[idx];
+          if (!circle) return;
+          const p = Math.max(0, Math.min(1, (elapsed - blob.delay) / 1250));
+          const eased = 1 - Math.pow(1 - p, 3);
+          circle.setAttribute("r", (eased * 720).toFixed(1));
+        });
+        if (elapsed < 2400) {
+          requestAnimationFrame(animateBlobs);
+        }
+      };
+      requestAnimationFrame(animateBlobs);
+    }
   };
 
   const closeDetail = () => {
     const st = stateRef.current;
-    const sheet = detailRef.current;
-    if (!st.detailOpen || !sheet) return;
+    if (!st.isOpen) return;
+    const dialog = detailRef.current;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const targetIdx = clampTarget(Math.round(st.s));
-    const cvRect = cvRefs.current[targetIdx]?.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const topInset = cvRect ? Math.max(0, cvRect.top) : 120;
-    const rightInset = cvRect ? Math.max(0, vw - cvRect.right) : 400;
-    const bottomInset = cvRect ? Math.max(0, vh - cvRect.bottom) : 120;
-    const leftInset = cvRect ? Math.max(0, cvRect.left) : 400;
-
-    const anim = sheet.animate(
-      [
-        { clipPath: "inset(0px 0px 0px 0px round 0px)" },
-        {
-          clipPath: `inset(${topInset}px ${rightInset}px ${bottomInset}px ${leftInset}px round 3px)`,
-        },
-      ],
-      {
-        duration: reduced ? 1 : 850,
-        easing: "cubic-bezier(0.76, 0, 0.18, 1)",
-        fill: "both",
+    let activeV = st.active + N;
+    let bestDist = Infinity;
+    for (let v = 0; v < TOTAL_TAPES; v++) {
+      const dist = Math.abs(v - st.s);
+      if (dist < bestDist) {
+        bestDist = dist;
+        activeV = v;
       }
-    );
+    }
 
-    anim.onfinish = () => {
-      sheet.getAnimations().forEach((a) => a.cancel());
-      setDetailVisible(false);
-      st.detailOpen = false;
-    };
+    const rect = coverFaceRefs.current[activeV]?.getBoundingClientRect();
+
+    if (dialog && rect && !reduced) {
+      const top = Math.max(0, rect.top);
+      const left = Math.max(0, rect.left);
+      const right = Math.max(0, window.innerWidth - rect.right);
+      const bottom = Math.max(0, window.innerHeight - rect.bottom);
+
+      const anim = dialog.animate(
+        [
+          {
+            clipPath: "inset(0px 0px 0px 0px round 0px)",
+            transform: "rotate(0deg)",
+          },
+          {
+            clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`,
+            transform: "rotate(-4.5deg)",
+          },
+        ],
+        { duration: 850, easing: EASE_SHEET, fill: "both" }
+      );
+      anim.onfinish = () => {
+        dialog.style.visibility = "hidden";
+        dialog.getAnimations().forEach((a) => a.cancel());
+        st.isOpen = false;
+        setIsDetailOpen(false);
+      };
+    } else if (dialog) {
+      dialog.style.visibility = "hidden";
+      st.isOpen = false;
+      setIsDetailOpen(false);
+    }
   };
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (stateRef.current.detailOpen) {
-        if (e.key === "Escape") closeDetail();
+    const onKeyDown = (e: KeyboardEvent) => {
+      const rect = sectionRef.current?.getBoundingClientRect();
+      const inView =
+        rect && rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.4;
+      if (!inView && !stateRef.current.isOpen) return;
+
+      if (e.key === "Escape" && stateRef.current.isOpen) {
+        closeDetail();
         return;
       }
-      if (e.key === "ArrowLeft") {
-        stateRef.current.T = clampTarget(stateRef.current.T - 1);
-      }
+      if (stateRef.current.isOpen) return;
+
       if (e.key === "ArrowRight") {
-        stateRef.current.T = clampTarget(stateRef.current.T + 1);
-      }
-      if (e.key === "Enter") {
-        const idx = clampTarget(stateRef.current.activeFilmIndex);
-        openDetail(FILMS[idx], idx);
+        stateRef.current.T = Math.round(stateRef.current.T) + 1;
+      } else if (e.key === "ArrowLeft") {
+        stateRef.current.T = Math.round(stateRef.current.T) - 1;
+      } else if (e.key === "Enter" && document.activeElement === document.body) {
+        openDetail();
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
-  const handleTimelineClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (stateRef.current.detailOpen || !timelineRef.current) return;
-    const rect = timelineRef.current.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const targetYear = MIN_YEAR + ratio * (MAX_YEAR - MIN_YEAR);
+  const jumpToCategory = (catKey: string) => {
+    const st = stateRef.current;
+    const targetFilmIdx =
+      catKey === "ALL" ? 0 : PROJECTS.findIndex((p) => p.category === catKey);
+    if (targetFilmIdx < 0) return;
 
-    let bestIdx = 0;
-    let bestDist = Infinity;
-    FILMS.forEach((f, idx) => {
-      const dist = Math.abs(f.yearPos - targetYear);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestIdx = idx;
-      }
-    });
-    stateRef.current.T = bestIdx;
+    const currentMod = ((Math.round(st.T) % N) + N) % N;
+    let delta = targetFilmIdx - currentMod;
+    if (delta > N / 2) delta -= N;
+    if (delta < -N / 2) delta += N;
+    st.T = Math.round(st.T) + delta;
   };
 
   return (
-    <div
+    <section
+      id="projects"
+      ref={sectionRef}
+      aria-label="Project archive shelf"
       onPointerMove={(e) => {
-        const st = stateRef.current;
-        st.mx = e.clientX;
-        st.my = e.clientY;
-        if (!st.dragging || st.detailOpen) return;
-        const dx = e.clientX - st.dragStartX;
-        if (Math.abs(dx) > 5) st.dragMoved = true;
-        const H = probeRef.current?.offsetHeight || 280;
-        const ws = (H * 142) / 840;
-        const gap = H * 0.04;
-        st.T = clampTarget(st.dragStartT - dx / (ws + gap));
+        stateRef.current.mx = e.clientX;
+        stateRef.current.my = e.clientY;
+        stateRef.current.pointerInsideSection = true;
       }}
-      onPointerDown={(e) => {
-        const st = stateRef.current;
-        if (st.detailOpen) return;
-        const target = e.target as HTMLElement;
-        if (target.closest("button, a, #vh-timeline")) return;
-        st.dragging = true;
-        st.dragMoved = false;
-        st.dragStartX = e.clientX;
-        st.dragStartT = st.T;
+      onPointerLeave={() => {
+        stateRef.current.pointerInsideSection = false;
       }}
-      onPointerUp={() => {
-        const st = stateRef.current;
-        if (!st.dragging) return;
-        st.dragging = false;
-        if (st.dragMoved) st.T = clampTarget(Math.round(st.T));
-      }}
-      onWheel={(e) => {
-        const st = stateRef.current;
-        if (st.detailOpen) return;
-        const H = probeRef.current?.offsetHeight || 280;
-        const ws = (H * 142) / 840;
-        const gap = H * 0.04;
-        const delta =
-          Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        st.T = clampTarget(st.T + (delta / (ws + gap)) * 0.5);
-        window.clearTimeout(st.wheelTimer);
-        st.wheelTimer = window.setTimeout(() => {
-          st.T = clampTarget(Math.round(st.T));
-        }, 160);
-      }}
-      className="vh-archive relative h-screen w-screen overflow-hidden bg-[#f3edec] text-[#171821] select-none"
-      style={
-        {
-          "--vh-paper": "#f3edec",
-          "--vh-raised": "#faf6f5",
-          "--vh-ink": "#171821",
-          "--vh-muted": "#5c5f70",
-          "--vh-rose": "#e8b4b8",
-          "--vh-rose-deep": "#b5676d",
-          "--vh-serenity": "#8fa3c7",
-          "--vh-serenity-deep": "#4a5f82",
-          "--vh-rule": "rgba(23, 24, 33, 0.85)",
-          "--vh-ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-          "--vh-H": "min(36vh, 26vw)",
-          "--vh-cy": "35%",
-        } as React.CSSProperties
-      }
+      className="relative h-screen w-full overflow-hidden bg-[#FBF5FF] text-[#1E1B3A] select-none antialiased md:cursor-none"
+      style={{ fontFamily: '"Inter Tight", system-ui, sans-serif' }}
     >
-      <style jsx>{`
-        .vh-archive {
-          font-family: "Inter Tight", system-ui, sans-serif;
-          -webkit-font-smoothing: antialiased;
-        }
-        @media (pointer: fine) {
-          .vh-archive,
-          .vh-archive * {
-            cursor: none;
-          }
-        }
-        .vh-lbl {
-          font-family: "Inter Tight", system-ui, sans-serif;
-          font-weight: 600;
-          font-size: 10.5px;
-          line-height: 1.2;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-        }
-        .vh-box {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          height: 21px;
-          padding: 0 8px;
-          border: 1px solid var(--vh-rule);
-        }
-        .vh-grain {
-          position: fixed;
-          inset: 0;
-          z-index: 40;
-          pointer-events: none;
-          mix-blend-mode: multiply;
-          opacity: 0.45;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .25 0 0 0 0 .26 0 0 0 0 .33 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-          background-size: 220px 220px;
-        }
-        .vh-sanskrit {
-          position: fixed;
-          z-index: 1;
-          pointer-events: none;
-          writing-mode: vertical-rl;
-          font-family: "Noto Sans Devanagari", serif;
-          font-weight: 800;
-          font-size: min(24vh, 15.5vw);
-          line-height: 1.02;
-          letter-spacing: 0.02em;
-          color: transparent;
-          -webkit-text-fill-color: transparent;
-          background-image: radial-gradient(
-              circle at 50% 50%,
-              rgba(74, 95, 130, 0.52) 0 36%,
-              transparent 40%
-            ),
-            linear-gradient(rgba(143, 163, 199, 0.28), rgba(232, 180, 184, 0.24));
-          background-size: 3px 3px, 100% 100%;
-          -webkit-background-clip: text;
-          background-clip: text;
-        }
-        .vh-face {
-          position: absolute;
-          top: calc(var(--vh-H) / -2);
-          height: var(--vh-H);
-          backface-visibility: hidden;
-          border-radius: 2px;
-          overflow: hidden;
-          background-color: #faf6f5;
-          background-repeat: no-repeat;
-          background-position: center center;
-          background-size: 114% 114%;
-        }
-        .vh-face::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: #171821;
-          opacity: var(--shade, 0);
-          pointer-events: none;
-        }
-        .vh-sp {
-          width: var(--vh-ws, 56px);
-          left: calc(var(--vh-ws, 56px) / -2);
-          transform: translateZ(calc(var(--vh-d, 180px) / 2));
-        }
-        .vh-cv {
-          width: var(--vh-d, 180px);
-          left: calc(var(--vh-d, 180px) / -2);
-          transform: rotateY(90deg) translateZ(calc(var(--vh-ws, 56px) / 2));
-          box-shadow: 0 28px 50px -24px rgba(23, 24, 33, 0.45);
-        }
-        :global(.vh-cap-title) {
-          font-family: "Inter Tight", system-ui, sans-serif;
-          font-weight: 600;
-          font-size: clamp(24px, 2.8vw, 38px);
-          line-height: 1.22;
-          letter-spacing: -0.015em;
-          color: #4a5f82;
-          white-space: nowrap;
-        }
-        :global(.vh-cap-sub) {
-          color: #b5676d;
-          font-size: 9.5px;
-          letter-spacing: 0.2em;
-        }
-        :global(.vh-cap-meta) {
-          font-family: "Inter Tight", system-ui, sans-serif;
-          font-weight: 500;
-          font-size: 10.5px;
-          line-height: 1.25;
-          letter-spacing: 0.08em;
-          color: #171821;
-          text-transform: uppercase;
-        }
-        .vh-cursor__ring {
-          position: absolute;
-          inset: 0;
-          border-radius: 999px;
-          border: 1.5px solid #171821;
-          transition: transform 0.5s var(--vh-ease),
-            background-color 0.4s var(--vh-ease),
-            border-color 0.4s var(--vh-ease);
-        }
-        .vh-cursor__dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 999px;
-          background: #171821;
-          transition: transform 0.4s var(--vh-ease), opacity 0.4s var(--vh-ease);
-        }
-        .vh-cursor__label {
-          position: relative;
-          z-index: 2;
-          font-family: "Inter Tight", system-ui, sans-serif;
-          font-weight: 600;
-          font-size: 10px;
-          letter-spacing: 0.14em;
-          color: #faf6f5;
-          opacity: 0;
-          transform: scale(0.7);
-          transition: opacity 0.45s var(--vh-ease), transform 0.45s var(--vh-ease);
-          text-align: center;
-        }
-        .vh-cursor.is-open .vh-cursor__ring {
-          transform: scale(1.75);
-          background: #4a5f82;
-          border-color: #4a5f82;
-        }
-        .vh-cursor.is-open .vh-cursor__dot {
-          opacity: 0;
-          transform: scale(0);
-        }
-        .vh-cursor.is-open .vh-cursor__label {
-          opacity: 1;
-          transform: scale(1);
-        }
-        .vh-cursor.is-spine .vh-cursor__ring {
-          transform: scale(0.72);
-        }
-        .vh-cursor.is-btn .vh-cursor__ring {
-          transform: scale(0.55);
-        }
-        .vh-cursor.is-btn .vh-cursor__dot {
-          opacity: 0;
-        }
-        @media (max-width: 767px) {
-          .vh-archive {
-            --vh-H: min(44vw, 28svh);
-            --vh-cy: 36%;
-          }
-          .vh-sanskrit {
-            font-size: 24vw;
-            opacity: 0.8;
-          }
-          :global(.vh-cap-title) {
-            font-size: 23px;
-          }
-        }
-      `}</style>
-
+      {/* Subtle printed paper grain overlay */}
       <div
-        ref={probeRef}
-        className="pointer-events-none fixed invisible"
-        style={{ height: "var(--vh-H)" }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-40 opacity-50 mix-blend-multiply"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")`,
+        }}
       />
-      <div className="vh-grain" aria-hidden="true" />
 
-      {/* Top bar */}
-      <header className="fixed inset-x-0 top-0 z-30 flex h-[60px] items-center justify-between px-4 text-[#4a5f82] md:h-[72px] md:px-9">
-        <div className="flex items-center gap-4">
-          <a href="#top" className="vh-lbl" data-vh-cursor="btn">
-            SINCHAN SUVARNA
-          </a>
-          <span className="h-[1px] w-[22px] bg-[#b5676d] md:w-[40px]" aria-hidden="true" />
-          <span className="vh-lbl text-[#b5676d]">PROJECT ARCHIVE</span>
+      {/* Top Bar */}
+      <header className="absolute inset-x-0 top-0 z-30 grid h-[64px] grid-cols-[1fr_auto_1fr] items-center px-4 md:h-[84px] md:px-8">
+        <a
+          href="#about"
+          onPointerEnter={() => (stateRef.current.overBtn = true)}
+          onPointerLeave={() => (stateRef.current.overBtn = false)}
+          className="inline-flex h-[21px] w-fit items-center border border-[#1E1B3A]/90 px-2 text-[9px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] md:text-[10.5px]"
+        >
+          ABOUT
+        </a>
+
+        <div className="flex flex-col items-center gap-[5px]">
+          <span className="font-serif text-[17px] font-bold leading-none tracking-[0.04em] text-[#1E1B3A] md:text-[22px]">
+            SINCHAN ARCHIVE
+          </span>
+          <span className="pl-[0.34em] text-[7.5px] font-semibold uppercase leading-none tracking-[0.34em] text-[#E8B4B8] md:text-[9px]">
+            PROJECT TAPE SHELF
+          </span>
         </div>
 
-        <div className="flex items-center gap-4">
-          <nav className="hidden items-center gap-4 xl:flex" aria-label="Projects">
-            {FILMS.map((film, idx) => (
-              <button
-                key={film.id}
-                type="button"
-                onClick={() => {
-                  stateRef.current.T = idx;
-                }}
-                className="vh-lbl transition-opacity hover:opacity-65"
-                data-vh-cursor="btn"
-              >
-                {film.title}
-              </button>
-            ))}
-          </nav>
-          <button
-            type="button"
-            onClick={() => openDetail(FILMS[activeIdx], activeIdx)}
-            aria-label="Inspect active project"
-            className="flex h-[12px] w-[26px] flex-col justify-between"
-            data-vh-cursor="btn"
-          >
-            <span className="block h-[1.5px] w-full bg-[#4a5f82]" />
-            <span className="block h-[1.5px] w-full bg-[#4a5f82]" />
-          </button>
-        </div>
+        <span className="hidden justify-self-end text-[10.5px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] md:inline-block">
+          BUILDS 2020 – PRESENT
+        </span>
       </header>
 
-      {/* Halftone Sanskrit Columns — shifted lower & larger */}
-      <div className="vh-sanskrit left-[2.2vw] top-[22vh]" aria-hidden="true">
-        शिव
-      </div>
-      <div className="vh-sanskrit right-[2.2vw] top-[19vh]" aria-hidden="true">
-        शक्ति
-      </div>
+      {/* Category Tabs */}
+      <nav
+        aria-label="Project categories"
+        className="absolute left-1/2 z-30 -translate-x-1/2"
+        style={{ top: "calc(50% - var(--H, 360px) / 2 - 78px)" }}
+      >
+        <div className="relative flex items-center">
+          <div
+            ref={indicatorRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 h-[23px] bg-[#A8C7FA]"
+            style={{ transition: `transform .6s ${EASE_OUT}, width .6s ${EASE_OUT}` }}
+          />
+          {CATEGORIES.map((cat, idx) => {
+            const isActive =
+              cat.key !== "ALL" && PROJECTS[activeIdx].category === cat.key;
+            return (
+              <button
+                key={cat.key}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                type="button"
+                onClick={() => jumpToCategory(cat.key)}
+                onPointerEnter={() => (stateRef.current.overBtn = true)}
+                onPointerLeave={() => (stateRef.current.overBtn = false)}
+                className={`relative z-10 -ml-px inline-flex h-[23px] items-center whitespace-nowrap border border-[#1E1B3A]/90 px-[7px] text-[9px] font-semibold uppercase leading-none tracking-[0.09em] transition-colors duration-[450ms] first:ml-0 md:px-[11px] md:text-[10.5px] ${
+                  isActive ? "text-[#1E1B3A]" : "text-[#1E1B3A]"
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
-      {/* Floor shadow */}
+      {/* 3D VHS Shelf Stage */}
       <div
-        className="pointer-events-none fixed left-1/2 z-[2] -translate-x-1/2"
-        style={{
-          top: "calc(var(--vh-cy) + var(--vh-H) * 0.48)",
-          width: "min(92vw, calc(var(--vh-H) * 3.4))",
-          height: "calc(var(--vh-H) * 0.24)",
-          background:
-            "radial-gradient(50% 50% at 50% 40%, rgba(23,24,33,0.22), rgba(232,180,184,0.14) 55%, transparent 72%)",
+        aria-label="VHS project shelf"
+        onWheel={(e) => {
+          if (stateRef.current.isOpen) return;
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (Math.abs(delta) < 2) return;
+          e.preventDefault();
+          const st = stateRef.current;
+          st.T += (delta / (st.ws + st.gap)) * 0.5;
+          window.clearTimeout(st.wheelTimer);
+          st.wheelTimer = window.setTimeout(() => {
+            st.T = Math.round(st.T);
+          }, 160);
         }}
-        aria-hidden="true"
-      />
-
-      {/* 3D Curved VHS Shelf — 6 Projects */}
-      <section
-        aria-label="Curved VHS Project Shelf"
-        className="fixed inset-x-0 z-10"
+        onPointerDown={(e) => {
+          if (stateRef.current.isOpen) return;
+          const st = stateRef.current;
+          st.dragging = true;
+          st.dragMoved = false;
+          st.dragStartX = e.clientX;
+          st.dragStartT = st.T;
+        }}
+        onPointerMove={(e) => {
+          const st = stateRef.current;
+          if (!st.dragging || st.isOpen) return;
+          const dx = e.clientX - st.dragStartX;
+          if (Math.abs(dx) > 5) {
+            st.dragMoved = true;
+            st.T = st.dragStartT - dx / (st.ws + st.gap);
+          }
+        }}
+        onPointerUp={() => {
+          const st = stateRef.current;
+          if (!st.dragging) return;
+          st.dragging = false;
+          if (st.dragMoved) {
+            st.T = Math.round(st.T);
+          }
+        }}
+        className="absolute inset-x-0 z-20"
         style={{
-          top: "calc(var(--vh-cy) - var(--vh-H) / 2 - 40px)",
-          height: "calc(var(--vh-H) + 80px)",
-          perspective: "1400px",
+          top: "calc(50% - var(--H, 360px) / 2 - 40px)",
+          height: "calc(var(--H, 360px) + 80px)",
+          perspective: "2200px",
           perspectiveOrigin: "50% 50%",
           touchAction: "pan-y",
         }}
       >
         <div
-          className="absolute left-1/2 top-1/2 h-0 w-0"
+          ref={stageRef}
+          className="absolute left-1/2 top-1/2"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {FILMS.map((film, v) => (
-            <div
-              key={film.id}
-              ref={(el) => {
-                tapeRefs.current[v] = el;
-              }}
-              onPointerEnter={() => {
-                stateRef.current.hoveredTape = v;
-              }}
-              onPointerLeave={() => {
-                if (stateRef.current.hoveredTape === v) {
-                  stateRef.current.hoveredTape = -1;
-                }
-              }}
-              onClick={() => {
-                const st = stateRef.current;
-                if (st.dragMoved || st.detailOpen) return;
-                const r = v - st.s;
-                if (Math.abs(r) < 0.45) {
-                  openDetail(film, v);
-                } else {
-                  st.T = v;
-                }
-              }}
-              className="absolute left-0 top-0 h-0 w-0"
-              style={{ transformStyle: "preserve-3d" }}
-            >
+          {Array.from({ length: TOTAL_TAPES }).map((_, v) => {
+            const p = PROJECTS[v % N];
+            return (
               <div
+                key={v}
                 ref={(el) => {
-                  spRefs.current[v] = el;
+                  tapeRefs.current[v] = el;
                 }}
-                className="vh-face vh-sp"
-                style={{ backgroundImage: `url("${film.spineSrc}")` }}
-              />
-              <div
-                ref={(el) => {
-                  cvRefs.current[v] = el;
+                onPointerEnter={() => {
+                  stateRef.current.hover = v;
                 }}
-                className="vh-face vh-cv"
-                style={{ backgroundImage: `url("${film.coverSrc}")` }}
-              />
-            </div>
-          ))}
+                onPointerLeave={() => {
+                  if (stateRef.current.hover === v) stateRef.current.hover = -1;
+                }}
+                onClick={() => {
+                  const st = stateRef.current;
+                  if (st.dragMoved) return;
+                  let r = (v - st.s) % TOTAL_TAPES;
+                  if (r > TOTAL_TAPES / 2) r -= TOTAL_TAPES;
+                  if (r < -TOTAL_TAPES / 2) r += TOTAL_TAPES;
+                  if (Math.abs(r) < 0.5) {
+                    openDetail();
+                  } else {
+                    st.T = Math.round(st.T + r);
+                  }
+                }}
+                className="absolute left-0 top-0 will-change-transform"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {/* Spine Face */}
+                <div
+                  className="absolute overflow-hidden rounded-[2px] border border-[#E8B4B8] bg-[#FBF5FF]"
+                  style={{
+                    height: "var(--H)",
+                    width: "var(--ws)",
+                    top: "calc(var(--H) / -2)",
+                    left: "calc(var(--ws) / -2)",
+                    backfaceVisibility: "hidden",
+                    transform: "translateZ(calc(var(--d) / 2))",
+                    backgroundImage: `url("${p.spineSrc}")`,
+                    backgroundSize: "100% 100%",
+                  }}
+                >
+                  <div
+                    ref={(el) => {
+                      spineShadeRefs.current[v] = el;
+                    }}
+                    className="pointer-events-none absolute inset-0 bg-[#1E1B3A] opacity-0"
+                  />
+                </div>
+
+                {/* Front Cover Face */}
+                <div
+                  ref={(el) => {
+                    coverFaceRefs.current[v] = el;
+                  }}
+                  className="absolute overflow-hidden rounded-[2px] border border-[#A8C7FA] bg-[#FBF5FF]"
+                  style={{
+                    height: "var(--H)",
+                    width: "var(--d)",
+                    top: "calc(var(--H) / -2)",
+                    left: "calc(var(--d) / -2)",
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(90deg) translateZ(calc(var(--ws) / 2))",
+                    boxShadow: "0 30px 60px -28px rgba(30, 27, 58, 0.55)",
+                    backgroundImage: `url("${p.coverSrc}")`,
+                    backgroundSize: "100% 100%",
+                  }}
+                >
+                  <div
+                    ref={(el) => {
+                      coverShadeRefs.current[v] = el;
+                    }}
+                    className="pointer-events-none absolute inset-0 bg-[#1E1B3A] opacity-50"
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </section>
 
-      {/* Play / Open Ring centered over active cover */}
-      <button
-        ref={playRingRef}
-        type="button"
-        onClick={() => openDetail(FILMS[activeIdx], activeIdx)}
-        aria-label="Open project details"
-        data-vh-cursor="btn"
-        className="fixed left-0 top-0 z-[22] -ml-[21px] -mt-[21px] flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#4a5f82] bg-[#faf6f5]/95 shadow-md"
-      >
-        <svg viewBox="0 0 12 12" className="ml-[2px] h-3 w-3 fill-[#4a5f82]" aria-hidden="true">
-          <path d="M2 1L11 6 2 11Z" />
-        </svg>
-      </button>
+        {/* Centered Play / Open Ring directly over the active cover */}
+        <button
+          ref={playRingRef}
+          type="button"
+          aria-label="Open project"
+          onClick={openDetail}
+          onPointerEnter={() => (stateRef.current.overBtn = true)}
+          onPointerLeave={() => (stateRef.current.overBtn = false)}
+          className="absolute left-1/2 top-1/2 z-30 flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#1E1B3A] bg-[#A8C7FA]/90 text-[#1E1B3A] shadow-sm backdrop-blur-sm"
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" className="translate-x-[1.5px] fill-current">
+            <polygon points="2,1 11,6 2,11" />
+          </svg>
+        </button>
+      </div>
 
-      {/* Caption with smooth vertical scroll roll and space above timeline */}
+      {/* Masked Caption Stack */}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed left-1/2 z-20 grid -translate-x-1/2 justify-items-center gap-[7px] text-center"
-        style={{ top: "calc(var(--vh-cy) + var(--vh-H) / 2 + 2.8vh)" }}
+        className="pointer-events-none absolute left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-[9px]"
+        style={{ top: "calc(50% + var(--H, 360px) / 2 + 30px)" }}
       >
         <div
-          ref={capTitleRef}
-          className="relative flex min-h-[34px] w-[min(82vw,640px)] items-center justify-center overflow-hidden md:min-h-[48px]"
+          ref={titleMaskRef}
+          className="relative w-[min(92vw,760px)] overflow-hidden text-center"
         />
         <div
-          ref={capSubRef}
-          className="relative flex min-h-[16px] w-[min(82vw,640px)] items-center justify-center overflow-hidden"
+          ref={subMaskRef}
+          className="relative w-[min(92vw,760px)] overflow-hidden text-center"
         />
-        <span className="h-[1px] w-[18px] bg-[#b5676d]" aria-hidden="true" />
         <div
-          ref={capMetaRef}
-          className="relative flex min-h-[16px] w-[min(82vw,640px)] items-center justify-center overflow-hidden"
+          ref={yearMaskRef}
+          className="relative w-[min(92vw,760px)] overflow-hidden text-center"
         />
       </div>
 
-      {/* Arrows */}
+      {/* Left / Right Navigation Arrows */}
       <button
         type="button"
-        onClick={() => {
-          if (!stateRef.current.detailOpen) {
-            stateRef.current.T = clampTarget(stateRef.current.T - 1);
-          }
-        }}
         aria-label="Previous project"
-        data-vh-cursor="btn"
-        className="fixed bottom-[132px] left-4 z-[25] flex h-[42px] w-[42px] items-center justify-center text-[#4a5f82] transition-transform duration-200 hover:scale-105 md:bottom-auto md:left-[calc(50%-min(20vw,260px)-21px)] md:top-[calc(var(--vh-cy)+var(--vh-H)/2+2.8vh+clamp(17px,1.6vw,24px)-21px)]"
+        onClick={() => (stateRef.current.T = Math.round(stateRef.current.T) - 1)}
+        onPointerEnter={() => (stateRef.current.overBtn = true)}
+        onPointerLeave={() => (stateRef.current.overBtn = false)}
+        className="absolute left-[6px] z-30 flex h-[44px] w-[44px] items-center justify-center text-[#1E1B3A] md:left-[20px]"
+        style={{ top: "calc(50% + var(--H, 360px) / 2 + 34px)" }}
       >
-        <svg viewBox="0 0 24 12" className="h-3 w-6 fill-none stroke-current" strokeWidth="1.3">
-          <path d="M6 1L1 6l5 5M1 6h23" />
+        <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+          <path d="M5 1L1 5L5 9M1 5H17" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       </button>
 
       <button
         type="button"
-        onClick={() => {
-          if (!stateRef.current.detailOpen) {
-            stateRef.current.T = clampTarget(stateRef.current.T + 1);
-          }
-        }}
         aria-label="Next project"
-        data-vh-cursor="btn"
-        className="fixed bottom-[132px] right-4 z-[25] flex h-[42px] w-[42px] items-center justify-center text-[#4a5f82] transition-transform duration-200 hover:scale-105 md:bottom-auto md:left-[calc(50%+min(20vw,260px)-21px)] md:right-auto md:top-[calc(var(--vh-cy)+var(--vh-H)/2+2.8vh+clamp(17px,1.6vw,24px)-21px)]"
+        onClick={() => (stateRef.current.T = Math.round(stateRef.current.T) + 1)}
+        onPointerEnter={() => (stateRef.current.overBtn = true)}
+        onPointerLeave={() => (stateRef.current.overBtn = false)}
+        className="absolute right-[6px] z-30 flex h-[44px] w-[44px] items-center justify-center text-[#1E1B3A] md:right-[20px]"
+        style={{ top: "calc(50% + var(--H, 360px) / 2 + 34px)" }}
       >
-        <svg viewBox="0 0 24 12" className="h-3 w-6 fill-none stroke-current" strokeWidth="1.3">
-          <path d="M18 1l5 5-5 5M23 6H1" />
+        <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+          <path d="M13 1L17 5L13 9M17 5H1" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       </button>
-
-      {/* Timeline Ruler 2022 - 2026 */}
-      <div
-        id="vh-timeline"
-        ref={timelineRef}
-        onClick={handleTimelineClick}
-        role="slider"
-        aria-label="Project timeline 2022 to 2026"
-        aria-valuemin={2022}
-        aria-valuemax={2026}
-        aria-valuenow={Math.round(FILMS[activeIdx].yearPos)}
-        tabIndex={0}
-        data-vh-cursor="btn"
-        className="fixed inset-x-4 bottom-[52px] z-[25] h-[40px] md:inset-x-9 md:bottom-[58px]"
-      >
-        <div className="absolute inset-x-0 top-[12px] h-[1px] bg-[#4a5f82]/70" />
-        {Array.from({ length: 17 }).map((_, i) => {
-          const y = MIN_YEAR + i * 0.25;
-          const pct = ((y - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
-          const isMajor = Number.isInteger(y);
-          return (
-            <div key={y}>
-              <div
-                style={{ left: `${pct}%` }}
-                className={`absolute top-[12px] w-[1px] -translate-x-[0.5px] bg-[#4a5f82] ${
-                  isMajor ? "h-[13px] opacity-75" : "h-[7px] opacity-35"
-                }`}
-              />
-              {isMajor && (
-                <span
-                  style={{ left: `${pct}%` }}
-                  className={`absolute top-[28px] text-[9.5px] font-medium text-[#4a5f82] ${
-                    y === MIN_YEAR
-                      ? "translate-x-0"
-                      : y === MAX_YEAR
-                      ? "-translate-x-full"
-                      : "-translate-x-1/2"
-                  }`}
-                >
-                  {y}
-                </span>
-              )}
-            </div>
-          );
-        })}
-        <div
-          ref={timelineDotRef}
-          className="pointer-events-none absolute top-[12px] left-0 -ml-[4.5px] -mt-[4.5px] h-[9px] w-[9px] rounded-full bg-[#b5676d]"
-        />
-      </div>
 
       {/* Footer */}
-      <footer className="fixed inset-x-4 bottom-[18px] z-[25] flex items-center justify-between text-[#4a5f82] md:inset-x-9 md:bottom-[22px]">
-        <span className="vh-lbl">© SINCHAN SUVARNA. ALL RIGHTS RESERVED.</span>
+      <footer className="absolute inset-x-4 bottom-[18px] z-30 flex items-center justify-between text-[9px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] md:inset-x-8 md:bottom-[26px] md:text-[10.5px]">
+        <span>© SINCHAN SUVARNA. ALL RIGHTS RESERVED.</span>
         <div className="flex items-center gap-1.5">
           <a
             href="https://github.com/Chan-nie"
             target="_blank"
             rel="noreferrer"
-            className="vh-lbl"
-            data-vh-cursor="btn"
+            onPointerEnter={() => (stateRef.current.overBtn = true)}
+            onPointerLeave={() => (stateRef.current.overBtn = false)}
+            className="text-[#1E1B3A] no-underline hover:text-[#E8B4B8]"
           >
             GH
           </a>
-          <span className="vh-lbl">/</span>
-          <a href="#top" className="vh-lbl" data-vh-cursor="btn">
-            IN
+          <span>/</span>
+          <a
+            href="#top"
+            onPointerEnter={() => (stateRef.current.overBtn = true)}
+            onPointerLeave={() => (stateRef.current.overBtn = false)}
+            className="text-[#1E1B3A] no-underline hover:text-[#E8B4B8]"
+          >
+            TOP
           </a>
         </div>
       </footer>
 
-      {/* Custom Cursor — OPEN only */}
+      {/* Custom Ring Cursor */}
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className="vh-cursor pointer-events-none fixed left-0 top-0 z-[100] -ml-[29px] -mt-[29px] hidden h-[58px] w-[58px] items-center justify-center [@media(pointer:fine)]:flex"
+        data-state="default"
+        className="group pointer-events-none fixed left-0 top-0 z-[100] -ml-[29px] -mt-[29px] hidden h-[58px] w-[58px] items-center justify-center opacity-0 md:flex"
       >
-        <div className="vh-cursor__ring" />
-        <div className="vh-cursor__dot" />
-        <div className="vh-cursor__label">OPEN</div>
+        <div
+          className="absolute inset-0 rounded-full border-[1.5px] border-[#1E1B3A] bg-transparent group-data-[state=btn]:scale-[0.55] group-data-[state=open]:scale-[1.75] group-data-[state=open]:border-[#A8C7FA] group-data-[state=open]:bg-[#A8C7FA] group-data-[state=spine]:scale-[0.72]"
+          style={{
+            transition: `transform .5s ${EASE_OUT}, background-color .4s ${EASE_OUT}, border-color .4s ${EASE_OUT}`,
+          }}
+        />
+        <div
+          className="h-[6px] w-[6px] rounded-full bg-[#1E1B3A] group-data-[state=btn]:scale-0 group-data-[state=open]:scale-0"
+          style={{ transition: `transform .4s ${EASE_OUT}` }}
+        />
+        <div
+          className="absolute flex scale-0 flex-col items-center text-center text-[10px] font-semibold uppercase leading-[1.25] tracking-[0.1em] text-[#1E1B3A] group-data-[state=open]:scale-100"
+          style={{ transition: `transform .45s ${EASE_OUT}` }}
+        >
+          <span>OPEN</span>
+        </div>
       </div>
 
-      {/* Detail Sheet */}
-      {detailVisible && detailFilm && (
-        <div
-          ref={detailRef}
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-[60] overflow-y-auto bg-[#faf6f5]"
-        >
+      {/* Expanding Paper Detail Sheet with Ink-Blot Poster Reveal */}
+      <div
+        ref={detailRef}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!isDetailOpen}
+        className="fixed inset-0 z-[60] overflow-y-auto bg-[#FBF5FF] text-[#1E1B3A]"
+        style={{ visibility: "hidden" }}
+      >
+        <div className="flex h-[64px] items-center justify-between px-4 md:h-[84px] md:px-8">
           <button
             type="button"
             onClick={closeDetail}
-            data-vh-cursor="btn"
-            className="vh-box vh-lbl fixed left-4 top-[18px] z-[65] text-[#171821] md:left-9 md:top-[28px]"
+            className="inline-flex h-[21px] items-center border border-[#1E1B3A]/90 px-2 text-[9px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] md:text-[10.5px]"
           >
             CLOSE
           </button>
-          <div className="vh-lbl fixed right-9 top-[28px] z-[65] hidden text-[#4a5f82] md:block">
-            SINCHAN SUVARNA —— PROJECT ARCHIVE
+
+          <div className="flex flex-col items-center gap-[5px]">
+            <span className="font-serif text-[17px] font-bold leading-none tracking-[0.04em] text-[#1E1B3A] md:text-[22px]">
+              SINCHAN ARCHIVE
+            </span>
+            <span className="pl-[0.34em] text-[7.5px] font-semibold uppercase leading-none tracking-[0.34em] text-[#E8B4B8] md:text-[9px]">
+              PROJECT CASE FILE
+            </span>
           </div>
 
-          <div className="grid min-h-full grid-cols-1 items-center gap-6 px-5 pb-10 pt-[68px] md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-[4vw] md:px-[6vw] md:pb-[56px] md:pl-[7vw] md:pt-[110px]">
-            <div className="flex max-w-[560px] flex-col gap-4">
-              <div className="overflow-hidden">
-                <span className="vh-line-inner vh-lbl block text-[9.5px] tracking-[0.22em] text-[#b5676d]">
-                  {detailFilm.subtitle}
-                </span>
-              </div>
+          <div className="w-[56px]" />
+        </div>
 
-              <div className="overflow-hidden">
-                <h1 className="vh-line-inner text-[42px] font-semibold leading-[0.98] tracking-[-0.03em] text-[#4a5f82] md:text-[clamp(44px,5.2vw,80px)]">
-                  {detailFilm.title}
-                </h1>
-              </div>
-
-              <div className="overflow-hidden">
-                <div className="vh-line-inner text-[11px] font-medium uppercase tracking-[0.12em] text-[#5c5f70]">
-                  {detailFilm.yearLabel} / {detailFilm.genre}
-                </div>
-              </div>
-
-              <div className="overflow-hidden">
-                <div
-                  className="vh-line-inner max-w-[46ch] text-[17px] leading-[1.5] text-[#171821]"
-                  style={{ fontFamily: '"Newsreader", Georgia, serif' }}
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-[22px] pb-10 pt-5 md:min-h-[calc(100vh-84px)] md:grid-cols-2 md:gap-[4vw] md:px-[7vw] md:pb-[56px] md:pt-[26px]">
+          <div className="order-1 flex justify-center md:order-2">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 474 900"
+              className="h-[46svh] w-auto max-w-full border border-[#E8B4B8] shadow-[0_24px_60px_-24px_rgba(30,27,58,0.28)] md:h-[min(100%,76vh)]"
+            >
+              <defs>
+                <filter id="vhs-ink-bleed">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.011"
+                    numOctaves="3"
+                    seed="7"
+                    result="noise"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="120"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  />
+                </filter>
+                <mask
+                  id="vhs-ink-mask"
+                  maskUnits="userSpaceOnUse"
+                  x="-200"
+                  y="-200"
+                  width="874"
+                  height="1300"
                 >
-                  <strong className="mt-0 block font-sans text-[11px] uppercase tracking-[0.12em] text-[#4a5f82]">
-                    Problem
-                  </strong>
-                  <p className="mb-3 mt-1">{detailFilm.problem}</p>
+                  <g filter="url(#vhs-ink-bleed)">
+                    {INK_BLOBS.map((b, idx) => (
+                      <circle
+                        key={idx}
+                        ref={(el) => {
+                          blobRefs.current[idx] = el;
+                        }}
+                        cx={b.cx}
+                        cy={b.cy}
+                        r="0"
+                        fill="white"
+                      />
+                    ))}
+                  </g>
+                </mask>
+              </defs>
+              <image
+                href={detailProject.coverSrc}
+                x="0"
+                y="0"
+                width="474"
+                height="900"
+                preserveAspectRatio="none"
+                mask="url(#vhs-ink-mask)"
+              />
+            </svg>
+          </div>
 
-                  <strong className="mt-3 block font-sans text-[11px] uppercase tracking-[0.12em] text-[#4a5f82]">
-                    What I Did
-                  </strong>
-                  <p className="mb-3 mt-1">{detailFilm.whatIDid}</p>
-
-                  <strong className="mt-3 block font-sans text-[11px] uppercase tracking-[0.12em] text-[#4a5f82]">
-                    Outcome
-                  </strong>
-                  <p className="mt-1">{detailFilm.outcome}</p>
-                </div>
-              </div>
-
-              <div className="overflow-hidden">
-                <div
-                  className="vh-line-inner text-[14px] italic text-[#5c5f70]"
-                  style={{ fontFamily: '"Newsreader", Georgia, serif' }}
-                >
-                  Built and documented by Sinchan Suvarna.
-                </div>
-              </div>
-
-              <div className="overflow-hidden">
-                <div className="vh-line-inner">
-                  <a
-                    href={detailFilm.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-vh-cursor="btn"
-                    className="vh-lbl inline-flex h-[44px] items-center justify-center border border-[#4a5f82] px-6 text-[#4a5f82] transition-colors duration-200 hover:bg-[#4a5f82] hover:text-[#faf6f5]"
-                  >
-                    {detailFilm.cta}
-                  </a>
-                </div>
+          <div className="order-2 flex max-w-[520px] flex-col gap-[18px] md:order-1">
+            <div className="overflow-hidden">
+              <div
+                data-detail-line
+                className="text-[10.5px] font-semibold uppercase leading-none tracking-[0.09em] text-[#A8C7FA]"
+              >
+                {detailProject.subtitle}
               </div>
             </div>
 
-            <div className="order-first flex h-[46svh] items-center justify-center md:order-none md:h-full">
-              <svg
-                viewBox="0 0 474 900"
-                className="h-[46svh] w-auto max-w-full md:h-[min(100%,78vh)]"
-                aria-hidden="true"
+            <div className="overflow-hidden">
+              <h2
+                data-detail-line
+                className="font-serif text-[42px] font-normal leading-none tracking-[-0.025em] text-[#1E1B3A] md:text-[clamp(44px,5.4vw,84px)]"
               >
-                <defs>
-                  <filter id="vhInkBleed">
-                    <feTurbulence
-                      type="fractalNoise"
-                      baseFrequency="0.011"
-                      numOctaves="3"
-                      seed="7"
-                      result="noise"
-                    />
-                    <feDisplacementMap
-                      in="SourceGraphic"
-                      in2="noise"
-                      scale="120"
-                      xChannelSelector="R"
-                      yChannelSelector="G"
-                    />
-                  </filter>
-                  <mask id="vhPosterInkMask">
-                    <rect width="474" height="900" fill="#000000" />
-                    <g filter="url(#vhInkBleed)">
-                      {INK_SPECS.map(([cx, cy], idx) => (
-                        <circle
-                          key={idx}
-                          ref={(el) => {
-                            circleRefs.current[idx] = el;
-                          }}
-                          cx={cx}
-                          cy={cy}
-                          r="0"
-                          fill="#ffffff"
-                        />
-                      ))}
-                    </g>
-                  </mask>
-                </defs>
-                <image
-                  href={detailFilm.coverSrc}
-                  x="0"
-                  y="0"
-                  width="474"
-                  height="900"
-                  preserveAspectRatio="xMidYMid meet"
-                  mask="url(#vhPosterInkMask)"
-                />
-              </svg>
+                {detailProject.title}
+              </h2>
+            </div>
+
+            <div className="overflow-hidden">
+              <div
+                data-detail-line
+                className="text-[10.5px] font-semibold uppercase leading-none tracking-[0.09em] text-[#E8B4B8]"
+              >
+                {detailProject.year} / {detailProject.durationOrScope}
+              </div>
+            </div>
+
+            <div className="overflow-hidden">
+              <p
+                data-detail-line
+                className="max-w-[42ch] font-serif text-[16px] leading-[1.5] text-[#1E1B3A] md:text-[17px]"
+              >
+                {detailProject.synopsis}
+              </p>
+            </div>
+
+            <div className="overflow-hidden">
+              <p
+                data-detail-line
+                className="font-serif text-[15px] italic text-[#1E1B3A]/70"
+              >
+                Built by Sinchan Suvarna · {detailProject.stack}
+              </p>
+            </div>
+
+            <div className="overflow-hidden pt-[10px]">
+              <div data-detail-line className="flex flex-wrap gap-3">
+                <a
+                  href={detailProject.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-[44px] items-center border border-[#1E1B3A] bg-[#A8C7FA] px-[20px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] transition-colors hover:bg-[#E8B4B8]"
+                >
+                  OPEN PROJECT
+                </a>
+                <a
+                  href={detailProject.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-[44px] items-center border border-[#1E1B3A]/90 px-[20px] text-[10.5px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] transition-colors hover:bg-[#1E1B3A] hover:text-[#FBF5FF]"
+                >
+                  GITHUB REPO
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }

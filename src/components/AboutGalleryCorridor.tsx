@@ -76,10 +76,10 @@ const CHAPTERS: AboutChapter[] = [
     title: "Hackathons & Research",
     subtitle: "ICNGCT 2026 · COMPETITIVE BUILD & STUDY",
     year: "2026",
-    imageSrc: "/about/Sinchan Suvarna.jpg",
+    imageSrc: "/about/Sinchan Suvarna.png",
     story:
-      "From presenting empirical research on Generative AI in higher education at ICNGCT 2026 to late-night hackathons and competitive programming runs like IEEEXtreme 20.0, building under constraints sharpens how fast I test ideas and collaborate.",
-    highlights: ["ICNGCT 2026 paper on GenAI in higher ed", "Hackathons & IEEEXtreme 20.0"],
+      "From presenting empirical research on Generative AI in higher education at ICNGCT 2026 to late-night hackathons and competitive programming runs like IEEEXtreme 2.0, building under constraints sharpens how fast I test ideas and collaborate.",
+    highlights: ["ICNGCT 2026 paper on GenAI in higher ed", "Hackathons & IEEEXtreme 2.0"],
   },
 ];
 
@@ -753,7 +753,7 @@ export default function AboutGalleryCorridor() {
       className="relative h-screen w-full overflow-hidden bg-[#f3edec] text-[#171821] select-none"
       style={{ fontFamily: '"Newsreader", Georgia, serif' }}
     >
-      {/* Top Bar scoped to #about */}
+      {/* Top Bar */}
       <header
         className={`absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 transition-colors duration-300 md:px-8 ${
           isOverlayOpen
@@ -762,17 +762,6 @@ export default function AboutGalleryCorridor() {
         } ${isSmall ? "h-[52px]" : "h-[60px]"}`}
       >
         <div className="flex items-center gap-6">
-          <button
-            type="button"
-            onClick={() => {
-              setViewMode("gallery");
-              if (selectedChapter) closeChapterPage();
-              else if (simRef.current.activeFocus) stepBackToWalk();
-            }}
-            className="min-h-[24px] text-[19px] font-medium tracking-[-0.01em] text-[#4a5f82] md:text-[21px]"
-          >
-            Sinchan
-          </button>
 
           {!isSmall && (
             <nav className="flex items-center gap-5 text-[13.5px]">
@@ -862,82 +851,60 @@ export default function AboutGalleryCorridor() {
         style={{ touchAction: isSmall ? "pan-y" : "none" }}
       />
 
-      {/* Gallery HUD scoped to #about */}
+      {/* Gallery HUD */}
       <div
         className={`pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 ${
           isOverlayOpen || !inView ? "invisible opacity-0" : "visible opacity-100"
         }`}
       >
+        {/* Bottom-right stack: Frosted Hint Card + Gallery/List Toggle */}
         <div
-          className={`pointer-events-auto absolute flex gap-2.5 ${
-            isSmall ? "bottom-6 left-4 flex-row" : "left-7 top-[262px] flex-col"
-          }`}
-        >
-          <button
-            type="button"
-            aria-label="Previous wall slot"
-            onClick={() => stepSlot(-1)}
-            className="flex h-[50px] w-[50px] items-center justify-center rounded-full border-[1.5px] border-[#171821] bg-[#faf6f5]/80 text-[#171821] transition-colors duration-200 hover:bg-[#171821] hover:text-[#faf6f5]"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            aria-label="Next wall slot"
-            onClick={() => stepSlot(1)}
-            className="flex h-[50px] w-[50px] items-center justify-center rounded-full border-[1.5px] border-[#171821] bg-[#faf6f5]/80 text-[#171821] transition-colors duration-200 hover:bg-[#171821] hover:text-[#faf6f5]"
-          >
-            →
-          </button>
-        </div>
-
-        <div
-          className="absolute right-7 bottom-[229px] hidden text-right text-[11px] uppercase leading-[1.65] tracking-[0.12em] text-[#171821]/75 md:block"
-          style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
-        >
-          {focusedLabel ? (
-            <>
-              <div>Click the frame to read chapter</div>
-              <div>Esc or click away to step back</div>
-            </>
-          ) : (
-            <>
-              <div>Scroll or drag to walk round</div>
-              <div>Click a frame to look closer</div>
-            </>
-          )}
-        </div>
-
-        <div
-          className={`pointer-events-auto absolute flex items-center gap-0.5 rounded-full border border-[#171821]/35 bg-[#faf6f5]/90 p-0.5 ${
-            isSmall ? "bottom-7 right-4" : "bottom-[174px] right-7"
+          className={`absolute flex flex-col items-end gap-2.5 ${
+            isSmall ? "bottom-7 right-4" : "bottom-7 right-7"
           }`}
           style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
         >
-          <button
-            type="button"
-            onClick={() => setViewMode("gallery")}
-            className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] ${
-              viewMode === "gallery" ? "bg-[#171821] text-[#faf6f5]" : "text-[#171821]"
-            }`}
-          >
-            GALLERY
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("list")}
-            className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] ${
-              viewMode === "list" ? "bg-[#171821] text-[#faf6f5]" : "text-[#171821]"
-            }`}
-          >
-            LIST
-          </button>
+          <div className="rounded-2xl border border-[#171821]/12 bg-[#faf6f5]/65 px-4 py-2 text-right text-[11px] uppercase leading-[1.6] tracking-[0.12em] text-[#171821] shadow-[0_10px_30px_-10px_rgba(23,24,33,0.16)] ring-1 ring-inset ring-white/65 backdrop-blur-xl">
+            {focusedLabel ? (
+              <>
+                <div>Click the frame to read chapter</div>
+                <div>Esc or click away to step back</div>
+              </>
+            ) : (
+              <>
+                <div>Scroll or drag to walk round</div>
+                <div>Click a frame to look closer</div>
+              </>
+            )}
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-[#171821]/35 bg-[#faf6f5]/80 p-0.5 shadow-sm backdrop-blur-md">
+            <button
+              type="button"
+              onClick={() => setViewMode("gallery")}
+              className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] ${
+                viewMode === "gallery" ? "bg-[#171821] text-[#faf6f5]" : "text-[#171821]"
+              }`}
+            >
+              GALLERY
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] ${
+                viewMode === "list" ? "bg-[#171821] text-[#faf6f5]" : "text-[#171821]"
+              }`}
+            >
+              LIST
+            </button>
+          </div>
         </div>
 
+        {/* Bottom-left Caption */}
         <div className="absolute bottom-7 left-6 z-20 flex flex-wrap items-end gap-6">
           <div>
             <div
-              className="mb-2.5 text-[11.5px] uppercase tracking-[0.14em] text-[#b5676d]"
+              className="mb-2.5 inline-flex items-center rounded-full border border-[#171821]/12 bg-[#faf6f5]/65 px-3.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[#b5676d] shadow-[0_8px_24px_-8px_rgba(23,24,33,0.14)] ring-1 ring-inset ring-white/70 backdrop-blur-xl"
               style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
             >
               {focusedLabel ? `FOCUSED · ${focusedLabel}` : "YOU ARE WALKING PAST"}
@@ -950,18 +917,10 @@ export default function AboutGalleryCorridor() {
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setViewMode("list")}
-            className="pointer-events-auto mb-2 min-h-[24px] border-b border-[#171821] pb-0.5 text-[11px] uppercase tracking-[0.12em] text-[#171821] hover:text-[#4a5f82]"
-            style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
-          >
-            ENTER THE CHAPTERS →
-          </button>
         </div>
       </div>
 
-      {/* List View scoped to #about */}
+      {/* List View */}
       {viewMode === "list" && !selectedChapter && (
         <div className="absolute inset-0 z-20 overflow-y-auto bg-[#faf6f5] px-6 pb-20 pt-[104px] md:px-12">
           <div className="mx-auto max-w-6xl">
@@ -1027,7 +986,7 @@ export default function AboutGalleryCorridor() {
         )}
       </div>
 
-      {/* Chapter Detail Overlay scoped to #about */}
+      {/* Chapter Detail Overlay */}
       {selectedChapter && (
         <div
           className={`absolute inset-0 z-30 overflow-y-auto bg-[#faf6f5] pb-16 pt-24 transition-opacity duration-300 ${
