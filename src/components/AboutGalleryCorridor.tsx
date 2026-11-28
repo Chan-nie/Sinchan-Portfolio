@@ -129,9 +129,9 @@ function makeFloorGradient() {
   const ctx = canvas.getContext("2d")!;
   const innerPx = (512 * RIN) / R;
   const grad = ctx.createRadialGradient(512, 512, innerPx, 512, 512, 512);
-  grad.addColorStop(0, "#e5d3bc");
-  grad.addColorStop(0.55, "#f3edec");
-  grad.addColorStop(1, "#e8d8c8");
+  grad.addColorStop(0, "#151936");
+  grad.addColorStop(0.55, "#090b18");
+  grad.addColorStop(1, "#120e24");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1024, 1024);
   const tex = new THREE.CanvasTexture(canvas);
@@ -147,12 +147,51 @@ function makeGlowTexture(innerRgba: string) {
   const grad = ctx.createRadialGradient(128, 128, 10, 128, 128, 128);
   grad.addColorStop(0, innerRgba);
   grad.addColorStop(0.35, innerRgba);
-  grad.addColorStop(1, "rgba(255,255,255,0)");
+  grad.addColorStop(1, "rgba(7,8,18,0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
+}
+
+function makeStarfieldPoints(count = 420) {
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  const palette = [
+    new THREE.Color("#f4f2ff"),
+    new THREE.Color("#a8c7fa"),
+    new THREE.Color("#e8b4b8"),
+  ];
+
+  for (let i = 0; i < count; i++) {
+    const radius = RIN + 0.4 + Math.random() * (R - RIN - 0.8);
+    const theta = Math.random() * Math.PI * 2;
+    const y = 0.25 + Math.random() * (H - 0.5);
+
+    positions[i * 3] = Math.cos(theta) * radius;
+    positions[i * 3 + 1] = y;
+    positions[i * 3 + 2] = Math.sin(theta) * radius;
+
+    const col = palette[i % palette.length];
+    colors[i * 3] = col.r;
+    colors[i * 3 + 1] = col.g;
+    colors[i * 3 + 2] = col.b;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.065,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.75,
+    depthWrite: false,
+  });
+
+  return new THREE.Points(geo, mat);
 }
 
 function makeLabelTexture(ch: AboutChapter) {
@@ -161,14 +200,14 @@ function makeLabelTexture(ch: AboutChapter) {
   canvas.height = 260;
   const ctx = canvas.getContext("2d")!;
   ctx.clearRect(0, 0, 640, 260);
-  ctx.fillStyle = "#171821";
+  ctx.fillStyle = "#f4f2ff";
   ctx.font = '500 52px "Newsreader", Georgia, serif';
   ctx.fillText(ch.title.slice(0, 24), 28, 82);
   ctx.font = 'italic 400 44px "Newsreader", Georgia, serif';
-  ctx.fillStyle = "#4a5f82";
+  ctx.fillStyle = "#a8c7fa";
   ctx.fillText(ch.subtitle, 28, 146);
   ctx.font = '400 28px "DM Mono", ui-monospace, monospace';
-  ctx.fillStyle = "rgba(23, 24, 33, 0.72)";
+  ctx.fillStyle = "#e8b4b8";
   ctx.fillText(`${ch.chapterLabel} · ${ch.year}`, 28, 212);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -275,8 +314,8 @@ export default function AboutGalleryCorridor() {
     if (!mount) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#f3edec");
-    scene.fog = new THREE.Fog("#f3edec", 10, 46);
+    scene.background = new THREE.Color("#070812");
+    scene.fog = new THREE.FogExp2("#070812", 0.032);
 
     const w = mount.clientWidth || window.innerWidth;
     const h = mount.clientHeight || window.innerHeight;
@@ -290,17 +329,20 @@ export default function AboutGalleryCorridor() {
     renderer.toneMapping = THREE.NoToneMapping;
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xfffdf6, 0xe8b4b8, 1.55));
-    scene.add(new THREE.AmbientLight(0xfaf6f5, 0.55));
+    scene.add(new THREE.HemisphereLight(0xa8c7fa, 0x241638, 1.35));
+    scene.add(new THREE.AmbientLight(0x1b2144, 0.7));
+
+    const stars = makeStarfieldPoints(420);
+    scene.add(stars);
 
     const outerWall = new THREE.Mesh(
       new THREE.CylinderGeometry(R, R, H, 160, 1, true),
       new THREE.MeshBasicMaterial({
         map: makeVerticalGradient([
-          [0, "#eadfd9"],
-          [0.25, "#faf6f5"],
-          [0.7, "#faf6f5"],
-          [1, "#e5d7d8"],
+          [0, "#121026"],
+          [0.25, "#0b0e21"],
+          [0.7, "#0d1129"],
+          [1, "#19122b"],
         ]),
         side: THREE.BackSide,
       })
@@ -312,10 +354,10 @@ export default function AboutGalleryCorridor() {
       new THREE.CylinderGeometry(RIN, RIN, H, 120, 1, true),
       new THREE.MeshBasicMaterial({
         map: makeVerticalGradient([
-          [0, "#e3d6df"],
-          [0.35, "#faf6f5"],
-          [0.8, "#f3edec"],
-          [1, "#dfd4e2"],
+          [0, "#161129"],
+          [0.35, "#0d122b"],
+          [0.8, "#090c1c"],
+          [1, "#19132e"],
         ]),
         side: THREE.FrontSide,
       })
@@ -332,7 +374,7 @@ export default function AboutGalleryCorridor() {
 
     const ceiling = new THREE.Mesh(
       new THREE.CircleGeometry(R, 160),
-      new THREE.MeshBasicMaterial({ color: "#faf6f5", side: THREE.BackSide })
+      new THREE.MeshBasicMaterial({ color: "#060710", side: THREE.BackSide })
     );
     ceiling.rotation.x = -Math.PI / 2;
     ceiling.position.y = H;
@@ -340,8 +382,8 @@ export default function AboutGalleryCorridor() {
 
     const loader = new THREE.TextureLoader();
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
-    const haloTex = makeGlowTexture("rgba(250,246,245,0.95)");
-    const shadowTex = makeGlowTexture("rgba(74,95,130,0.22)");
+    const haloTex = makeGlowTexture("rgba(168,199,250,0.22)");
+    const shadowTex = makeGlowTexture("rgba(232,180,184,0.16)");
     const labelTexList = CHAPTERS.map((ch) => makeLabelTexture(ch));
     const slots: WallSlot[] = [];
 
@@ -495,6 +537,8 @@ export default function AboutGalleryCorridor() {
       const dt = Math.min((now - prev) / 1000, 0.05);
       prev = now;
       const sim = simRef.current;
+
+      stars.rotation.y += dt * 0.018;
 
       if (sim.glide) {
         sim.glide.elapsed += dt;
@@ -750,39 +794,41 @@ export default function AboutGalleryCorridor() {
       id="about"
       ref={sectionRef}
       aria-label="About Story Gallery"
-      className="relative h-screen w-full overflow-hidden bg-[#f3edec] text-[#171821] select-none"
+      className="relative h-screen w-full overflow-hidden bg-[#070812] text-[#f4f2ff] select-none"
       style={{ fontFamily: '"Newsreader", Georgia, serif' }}
     >
       {/* Top Bar */}
       <header
         className={`absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 transition-colors duration-300 md:px-8 ${
           isOverlayOpen
-            ? "border-b border-[#171821]/15 bg-[#faf6f5]"
+            ? "border-b border-[#f4f2ff]/15 bg-[#0a0c1a]/95 backdrop-blur-md"
             : "bg-transparent"
         } ${isSmall ? "h-[52px]" : "h-[60px]"}`}
       >
         <div className="flex items-center gap-6">
-
           {!isSmall && (
-            <nav className="flex items-center gap-5 text-[13.5px]">
+            <nav className="flex items-center gap-5 text-[13.5px] text-[#f4f2ff]">
               <button
                 type="button"
                 onClick={() => {
                   setViewMode("gallery");
                   if (selectedChapter) closeChapterPage();
                 }}
-                className="min-h-[24px] opacity-85 hover:opacity-100"
+                className="min-h-[24px] opacity-80 transition hover:text-[#a8c7fa] hover:opacity-100"
               >
                 Corridor
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
-                className="min-h-[24px] opacity-85 hover:opacity-100"
+                className="min-h-[24px] opacity-80 transition hover:text-[#a8c7fa] hover:opacity-100"
               >
                 Chapters
               </button>
-              <a href="#projects" className="min-h-[24px] opacity-85 hover:opacity-100">
+              <a
+                href="#projects"
+                className="min-h-[24px] opacity-80 transition hover:text-[#a8c7fa] hover:opacity-100"
+              >
                 Archive
               </a>
             </nav>
@@ -791,10 +837,10 @@ export default function AboutGalleryCorridor() {
 
         <div className="flex items-center gap-3">
           <span
-            className="hidden rounded-full border border-[#171821]/25 px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-[#4a5f82] sm:inline-block"
+            className="hidden rounded-full border border-[#a8c7fa]/30 bg-[#0d1129]/70 px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-[#a8c7fa] sm:inline-block"
             style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
           >
-            ABOUT · 2022–2026
+            COSMIC ARCHIVE · 2020–2026
           </span>
         </div>
       </header>
@@ -857,14 +903,14 @@ export default function AboutGalleryCorridor() {
           isOverlayOpen || !inView ? "invisible opacity-0" : "visible opacity-100"
         }`}
       >
-        {/* Bottom-right stack: Frosted Hint Card + Gallery/List Toggle */}
+        {/* Bottom-right stack: Cosmic Glass Hint Card + Gallery/List Toggle */}
         <div
           className={`absolute flex flex-col items-end gap-2.5 ${
             isSmall ? "bottom-7 right-4" : "bottom-7 right-7"
           }`}
           style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
         >
-          <div className="rounded-2xl border border-[#171821]/12 bg-[#faf6f5]/65 px-4 py-2 text-right text-[11px] uppercase leading-[1.6] tracking-[0.12em] text-[#171821] shadow-[0_10px_30px_-10px_rgba(23,24,33,0.16)] ring-1 ring-inset ring-white/65 backdrop-blur-xl">
+          <div className="rounded-2xl border border-[#a8c7fa]/20 bg-[#0d1129]/75 px-4 py-2 text-right text-[11px] uppercase leading-[1.6] tracking-[0.12em] text-[#f4f2ff]/90 shadow-[0_12px_34px_-10px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/10 backdrop-blur-xl">
             {focusedLabel ? (
               <>
                 <div>Click the frame to read chapter</div>
@@ -872,18 +918,20 @@ export default function AboutGalleryCorridor() {
               </>
             ) : (
               <>
-                <div>Scroll or drag to walk round</div>
-                <div>Click a frame to look closer</div>
+                <div>Scroll or drag to orbit corridor</div>
+                <div>Click a frame to zoom in</div>
               </>
             )}
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-[#171821]/35 bg-[#faf6f5]/80 p-0.5 shadow-sm backdrop-blur-md">
+          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-[#a8c7fa]/30 bg-[#0d1129]/85 p-0.5 shadow-lg backdrop-blur-md">
             <button
               type="button"
               onClick={() => setViewMode("gallery")}
-              className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] ${
-                viewMode === "gallery" ? "bg-[#171821] text-[#faf6f5]" : "text-[#171821]"
+              className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] transition ${
+                viewMode === "gallery"
+                  ? "bg-[#a8c7fa] text-[#070812] font-medium"
+                  : "text-[#f4f2ff]/80 hover:text-[#f4f2ff]"
               }`}
             >
               GALLERY
@@ -891,8 +939,10 @@ export default function AboutGalleryCorridor() {
             <button
               type="button"
               onClick={() => setViewMode("list")}
-              className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] ${
-                viewMode === "list" ? "bg-[#171821] text-[#faf6f5]" : "text-[#171821]"
+              className={`min-h-[24px] rounded-full px-3.5 text-[11px] tracking-[0.12em] transition ${
+                viewMode === "list"
+                  ? "bg-[#a8c7fa] text-[#070812] font-medium"
+                  : "text-[#f4f2ff]/80 hover:text-[#f4f2ff]"
               }`}
             >
               LIST
@@ -904,29 +954,28 @@ export default function AboutGalleryCorridor() {
         <div className="absolute bottom-7 left-6 z-20 flex flex-wrap items-end gap-6">
           <div>
             <div
-              className="mb-2.5 inline-flex items-center rounded-full border border-[#171821]/12 bg-[#faf6f5]/65 px-3.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[#b5676d] shadow-[0_8px_24px_-8px_rgba(23,24,33,0.14)] ring-1 ring-inset ring-white/70 backdrop-blur-xl"
+              className="mb-2.5 inline-flex items-center rounded-full border border-[#e8b4b8]/25 bg-[#0d1129]/75 px-3.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[#e8b4b8] shadow-[0_10px_28px_-8px_rgba(0,0,0,0.65)] ring-1 ring-inset ring-white/10 backdrop-blur-xl"
               style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
             >
-              {focusedLabel ? `FOCUSED · ${focusedLabel}` : "YOU ARE WALKING PAST"}
+              {focusedLabel ? `FOCUSED · ${focusedLabel}` : "ORBITING THE ARCHIVE"}
             </div>
             <h2
-              className="origin-bottom-left scale-x-[0.88] text-[clamp(44px,9vw,136px)] font-semibold uppercase leading-[0.84] tracking-[0.005em] text-[#4a5f82]"
+              className="origin-bottom-left scale-x-[0.88] text-[clamp(44px,9vw,136px)] font-semibold uppercase leading-[0.84] tracking-[0.005em] text-[#a8c7fa]"
               style={{ fontFamily: '"Oswald", "Arial Narrow", sans-serif' }}
             >
               MY STORY
             </h2>
           </div>
-
         </div>
       </div>
 
       {/* List View */}
       {viewMode === "list" && !selectedChapter && (
-        <div className="absolute inset-0 z-20 overflow-y-auto bg-[#faf6f5] px-6 pb-20 pt-[104px] md:px-12">
+        <div className="absolute inset-0 z-20 overflow-y-auto bg-[#070812] px-6 pb-20 pt-[104px] text-[#f4f2ff] md:px-12">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10 flex items-center justify-between">
               <h2
-                className="text-[36px] font-semibold uppercase tracking-[0.02em] text-[#4a5f82]"
+                className="text-[36px] font-semibold uppercase tracking-[0.02em] text-[#a8c7fa]"
                 style={{ fontFamily: '"Oswald", "Arial Narrow", sans-serif' }}
               >
                 MY STORY — ALL CHAPTERS
@@ -934,7 +983,7 @@ export default function AboutGalleryCorridor() {
               <button
                 type="button"
                 onClick={() => setViewMode("gallery")}
-                className="rounded-full border border-[#171821] px-4 py-1.5 text-[11px] uppercase tracking-[0.12em]"
+                className="rounded-full border border-[#a8c7fa]/40 bg-[#0d1129] px-4 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[#f4f2ff] transition hover:border-[#a8c7fa] hover:text-[#a8c7fa]"
                 style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
               >
                 BACK TO CORRIDOR
@@ -949,17 +998,18 @@ export default function AboutGalleryCorridor() {
                   onClick={(e) => openChapterWithFlyer(ch, e.currentTarget)}
                   className="group text-left"
                 >
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#f3edec] p-2 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-sm border border-[#f4f2ff]/15 bg-[#0d1129] p-2 shadow-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:border-[#a8c7fa]/50">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={ch.imageSrc}
                       alt={ch.title}
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <div className="mt-3 text-[15px] font-medium text-[#171821]">{ch.title}</div>
-                  <div className="text-[13px] italic text-[#4a5f82]">{ch.subtitle}</div>
+                  <div className="mt-3 text-[15px] font-medium text-[#f4f2ff]">{ch.title}</div>
+                  <div className="text-[13px] italic text-[#a8c7fa]">{ch.subtitle}</div>
                   <div
-                    className="mt-1 text-[11px] uppercase tracking-[0.08em] text-[#b5676d]"
+                    className="mt-1 text-[11px] uppercase tracking-[0.08em] text-[#e8b4b8]"
                     style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
                   >
                     {ch.chapterLabel} · {ch.year}
@@ -975,9 +1025,10 @@ export default function AboutGalleryCorridor() {
       <div
         ref={flyerRef}
         aria-hidden="true"
-        className="pointer-events-none fixed z-50 overflow-hidden bg-[#faf6f5] opacity-0 shadow-lg"
+        className="pointer-events-none fixed z-50 overflow-hidden border border-[#a8c7fa]/30 bg-[#0d1129] opacity-0 shadow-2xl"
       >
         {selectedChapter && (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={selectedChapter.imageSrc}
             alt=""
@@ -989,7 +1040,7 @@ export default function AboutGalleryCorridor() {
       {/* Chapter Detail Overlay */}
       {selectedChapter && (
         <div
-          className={`absolute inset-0 z-30 overflow-y-auto bg-[#faf6f5] pb-16 pt-24 transition-opacity duration-300 ${
+          className={`absolute inset-0 z-30 overflow-y-auto bg-[#070812] pb-16 pt-24 text-[#f4f2ff] transition-opacity duration-300 ${
             pageVisible ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
@@ -998,16 +1049,16 @@ export default function AboutGalleryCorridor() {
               <button
                 type="button"
                 onClick={closeChapterPage}
-                className="mb-4 text-[11px] uppercase tracking-[0.12em] text-[#4a5f82] hover:underline"
+                className="mb-4 text-[11px] uppercase tracking-[0.12em] text-[#a8c7fa] hover:underline"
                 style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
               >
                 ← BACK TO GALLERY
               </button>
 
               <div
-                className="aspect-[3/4.08] w-full max-w-[360px] overflow-hidden bg-[#faf6f5]"
+                className="aspect-[3/4.08] w-full max-w-[360px] overflow-hidden border border-[#a8c7fa]/25 bg-[#0d1129]"
                 style={{
-                  boxShadow: "0 0 0 10px #f3edec, 0 8px 28px rgba(23,24,33,0.12)",
+                  boxShadow: "0 0 0 10px #0d1129, 0 16px 40px rgba(0,0,0,0.7)",
                 }}
               >
                 <img
@@ -1026,24 +1077,24 @@ export default function AboutGalleryCorridor() {
               }`}
             >
               <div
-                className="text-[11px] uppercase tracking-[0.14em] text-[#b5676d]"
+                className="text-[11px] uppercase tracking-[0.14em] text-[#e8b4b8]"
                 style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
               >
                 {selectedChapter.chapterLabel} · {selectedChapter.year}
               </div>
 
               <h2
-                className="text-[38px] font-semibold uppercase leading-none text-[#4a5f82] md:text-[46px]"
+                className="text-[38px] font-semibold uppercase leading-none text-[#a8c7fa] md:text-[46px]"
                 style={{ fontFamily: '"Oswald", "Arial Narrow", sans-serif' }}
               >
                 {selectedChapter.title}
               </h2>
 
-              <div className="text-[19px] italic text-[#171821]/75">
+              <div className="text-[19px] italic text-[#f4f2ff]/75">
                 {selectedChapter.subtitle}
               </div>
 
-              <p className="max-w-xl text-[16px] leading-[1.65] text-[#171821]">
+              <p className="max-w-xl text-[16px] leading-[1.65] text-[#f4f2ff]/90">
                 {selectedChapter.story}
               </p>
 
@@ -1051,7 +1102,7 @@ export default function AboutGalleryCorridor() {
                 {selectedChapter.highlights.map((item) => (
                   <span
                     key={item}
-                    className="rounded-sm border border-[#171821]/30 bg-[#e8b4b8]/30 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] text-[#171821]"
+                    className="rounded-sm border border-[#a8c7fa]/30 bg-[#121736] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.08em] text-[#f4f2ff]"
                     style={{ fontFamily: '"DM Mono", ui-monospace, monospace' }}
                   >
                     {item}

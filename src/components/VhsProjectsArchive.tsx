@@ -17,81 +17,22 @@ interface VhsProject {
   spineSrc: string;
 }
 
+// Chronological order (index 0 -> 6, left to right)
 const PROJECTS: VhsProject[] = [
   {
-    id: "portfolio-v2",
-    title: "Personal Portfolio Website v2",
-    subtitle: "GSAP SCROLLYTELLING · THREE.JS · GEMINI AI",
-    year: "2025 – Present",
+    id: "khan-academy-projects",
+    title: "Khan Academy Projects",
+    subtitle: "EARLY HTML · CSS · JS MINI-EXPERIMENTS",
+    year: "2020",
     category: "WEB & 3D",
-    stack: "NEXT.JS · TAILWIND CSS · GSAP · THREE.JS · VITEST · PLAYWRIGHT",
-    durationOrScope: "GITHUB ACTIONS CI",
+    stack: "HTML · CSS · JAVASCRIPT",
+    durationOrScope: "FOUNDATIONAL SKETCHES",
     synopsis:
-      "Built a Next.js portfolio with GSAP scrollytelling, a Three.js particle field, and a Gemini-powered AI chat interface, backed by a Vitest and Playwright test suite wired into GitHub Actions CI.",
+      "Early interactive mini-projects and coding sketches created while learning HTML, CSS, and JavaScript fundamentals.",
     liveUrl: "https://github.com/Chan-nie",
     githubUrl: "https://github.com/Chan-nie",
-    coverSrc: "/assets/live-portfolio-cover.png",
-    spineSrc: "/assets/live-portfolio-spine-v1.png",
-  },
-  {
-    id: "portfolio-v1",
-    title: "Portfolio Website v1",
-    subtitle: "HAND-CRAFTED STATIC ARCHIVE",
-    year: "2025",
-    category: "WEB & 3D",
-    stack: "HTML · CSS",
-    durationOrScope: "PERSONAL ARCHIVE",
-    synopsis:
-      "A personal portfolio website designed and built from scratch using HTML and CSS to showcase early projects, achievements, and skills.",
-    liveUrl: "https://github.com/Chan-nie",
-    githubUrl: "https://github.com/Chan-nie",
-    coverSrc: "/assets/live-portfolio-cover-v1.png",
-    spineSrc: "/assets/live-portfolio-spine-v1.png",
-  },
-  {
-    id: "connectify",
-    title: "Connectify",
-    subtitle: "BFS GRAPH MATCHING · DUAL SCORING MODES",
-    year: "Mar 2026 – May 2026",
-    category: "AI & FULLSTACK",
-    stack: "NODE.JS · EXPRESS · CUSTOM DESIGN SYSTEM",
-    durationOrScope: "SIMILARITY & DIVERSITY SCORING",
-    synopsis:
-      "Friendship-matching app with dual scoring modes for similarity and diversity, using BFS graph traversal to map connections with custom scoring formulas, a Node.js/Express backend, and a custom design system built from scratch.",
-    liveUrl: "https://github.com/Chan-nie",
-    githubUrl: "https://github.com/Chan-nie",
-    coverSrc: "/assets/connectify-cover.png",
-    spineSrc: "/assets/connectify-spine.png",
-  },
-  {
-    id: "safecart",
-    title: "SafeCart",
-    subtitle: "OCR INGREDIENT & DANGER SCORING SCANNER",
-    year: "Feb 2026 – May 2026",
-    category: "AI & FULLSTACK",
-    stack: "REACT · FIREBASE · ANTHROPIC VISION API · TESSERACT.JS",
-    durationOrScope: "FOOD SAFETY SCANNER",
-    synopsis:
-      "Food safety scanner that scans ingredient labels and flags danger levels using the Anthropic Vision API for ingredient recognition, OCR via Tesseract.js for label reading, and a custom danger scoring system built with React and Firebase.",
-    liveUrl: "https://github.com/Chan-nie",
-    githubUrl: "https://github.com/Chan-nie",
-    coverSrc: "/assets/safecart-cover.png",
-    spineSrc: "/assets/connectify-spine.png",
-  },
-  {
-    id: "eye-recognition",
-    title: "Eye Recognition Access System",
-    subtitle: "ESP32-CAM · ARDUINO UNO · OLED ACCESS CONTROL",
-    year: "May 2025",
-    category: "SYSTEMS",
-    stack: "ESP32-CAM · ARDUINO UNO · OLED · SOFTWARESERIAL",
-    durationOrScope: "SEMESTER 2 ELECTRONICS PROJECT",
-    synopsis:
-      "Team-based access control system where ESP32-CAM captures a live eye image, encodes Base64, runs fuzzy matching, sends MATCHED or UNMATCHED to Arduino Uno over SoftwareSerial, and displays access status on an OLED screen.",
-    liveUrl: "https://github.com/Chan-nie",
-    githubUrl: "https://github.com/Chan-nie",
-    coverSrc: "/assets/hardware-setup-cover.png",
-    spineSrc: "/assets/hardware-setup-spine.png",
+    coverSrc: "/assets/creative-coding-cover.png",
+    spineSrc: "/assets/creative-coding-spine.png",
   },
   {
     id: "space-mission-cli",
@@ -109,19 +50,79 @@ const PROJECTS: VhsProject[] = [
     spineSrc: "/assets/space-mission-spine.png",
   },
   {
-    id: "khan-academy-projects",
-    title: "Khan Academy Projects",
-    subtitle: "EARLY HTML · CSS · JS MINI-EXPERIMENTS",
-    year: "2020",
+    id: "portfolio-v1",
+    title: "Portfolio Website v1",
+    subtitle: "HAND-CRAFTED STATIC ARCHIVE",
+    year: "2025",
     category: "WEB & 3D",
-    stack: "HTML · CSS · JAVASCRIPT",
-    durationOrScope: "FOUNDATIONAL SKETCHES",
+    stack: "HTML · CSS",
+    durationOrScope: "PERSONAL ARCHIVE",
     synopsis:
-      "Early interactive mini-projects and coding sketches created while learning HTML, CSS, and JavaScript fundamentals.",
+      "A personal portfolio website designed and built from scratch using HTML and CSS to showcase early projects, achievements, and skills.",
     liveUrl: "https://github.com/Chan-nie",
     githubUrl: "https://github.com/Chan-nie",
-    coverSrc: "/assets/creative-coding-cover.png",
-    spineSrc: "/assets/creative-coding-spine.png",
+    coverSrc: "/assets/live-portfolio-cover-v1.png",
+    spineSrc: "/assets/live-portfolio-spine-v1.png",
+  },
+  {
+    id: "eye-recognition",
+    title: "Eye Recognition Access System",
+    subtitle: "ESP32-CAM · ARDUINO UNO · OLED ACCESS CONTROL",
+    year: "May 2025",
+    category: "SYSTEMS",
+    stack: "ESP32-CAM · ARDUINO UNO · OLED · SOFTWARESERIAL",
+    durationOrScope: "SEMESTER 2 ELECTRONICS PROJECT",
+    synopsis:
+      "Team-based access control system where ESP32-CAM captures a live eye image, encodes Base64, runs fuzzy matching, sends MATCHED or UNMATCHED to Arduino Uno over SoftwareSerial, and displays access status on an OLED screen.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/hardware-setup-cover.png",
+    spineSrc: "/assets/hardware-setup-spine.png",
+  },
+  {
+    id: "portfolio-v2",
+    title: "Personal Portfolio Website v2",
+    subtitle: "GSAP SCROLLYTELLING · THREE.JS · GEMINI AI",
+    year: "2025 – Present",
+    category: "WEB & 3D",
+    stack: "NEXT.JS · TAILWIND CSS · GSAP · THREE.JS · VITEST · PLAYWRIGHT",
+    durationOrScope: "GITHUB ACTIONS CI",
+    synopsis:
+      "Built a Next.js portfolio with GSAP scrollytelling, a Three.js particle field, and a Gemini-powered AI chat interface, backed by a Vitest and Playwright test suite wired into GitHub Actions CI.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/live-portfolio-cover.png",
+    spineSrc: "/assets/live-portfolio-spine.png",
+  },
+  {
+    id: "safecart",
+    title: "SafeCart",
+    subtitle: "OCR INGREDIENT & DANGER SCORING SCANNER",
+    year: "Feb 2026 – May 2026",
+    category: "AI & FULLSTACK",
+    stack: "REACT · FIREBASE · ANTHROPIC VISION API · TESSERACT.JS",
+    durationOrScope: "FOOD SAFETY SCANNER",
+    synopsis:
+      "Food safety scanner that scans ingredient labels and flags danger levels using the Anthropic Vision API for ingredient recognition, OCR via Tesseract.js for label reading, and a custom danger scoring system built with React and Firebase.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/safecart-cover.png",
+    spineSrc: "/assets/safecart-spine.png",
+  },
+  {
+    id: "connectify",
+    title: "Connectify",
+    subtitle: "BFS GRAPH MATCHING · DUAL SCORING MODES",
+    year: "Mar 2026 – May 2026",
+    category: "AI & FULLSTACK",
+    stack: "NODE.JS · EXPRESS · CUSTOM DESIGN SYSTEM",
+    durationOrScope: "SIMILARITY & DIVERSITY SCORING",
+    synopsis:
+      "Friendship-matching app with dual scoring modes for similarity and diversity, using BFS graph traversal to map connections with custom scoring formulas, a Node.js/Express backend, and a custom design system built from scratch.",
+    liveUrl: "https://github.com/Chan-nie",
+    githubUrl: "https://github.com/Chan-nie",
+    coverSrc: "/assets/connectify-cover.png",
+    spineSrc: "/assets/connectify-spine.png",
   },
 ];
 
@@ -144,6 +145,7 @@ const INK_BLOBS = [
 
 const N = PROJECTS.length;
 const TOTAL_TAPES = N * 3;
+const START_IDX = 3; // Index 3 (Eye Recognition) centered with [0,1,2] on left and [4,5,6] on right
 const EASE_OUT = "cubic-bezier(.2,.8,.2,1)";
 const EASE_SHEET = "cubic-bezier(.76,0,.18,1)";
 
@@ -178,15 +180,15 @@ export default function VhsProjectsArchive() {
   const detailRef = useRef<HTMLDivElement | null>(null);
   const blobRefs = useRef<(SVGCircleElement | null)[]>([]);
 
-  const [activeIdx, setActiveIdx] = useState(3);
-  const [detailProject, setDetailProject] = useState<VhsProject>(PROJECTS[3]);
+  const [activeIdx, setActiveIdx] = useState(START_IDX);
+  const [detailProject, setDetailProject] = useState<VhsProject>(PROJECTS[START_IDX]);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   const stateRef = useRef({
-    s: 3 + N,
-    T: 3 + N,
+    s: START_IDX + N,
+    T: START_IDX + N,
     hover: -1,
-    active: 3,
+    active: START_IDX,
     lifts: new Float32Array(TOTAL_TAPES),
     mx: -999,
     my: -999,
@@ -201,12 +203,12 @@ export default function VhsProjectsArchive() {
     dragging: false,
     dragMoved: false,
     dragStartX: 0,
-    dragStartT: 3 + N,
+    dragStartT: START_IDX + N,
     wheelTimer: 0 as number | undefined,
     H: 360,
-    ws: 61,
+    ws: 68,
     d: 190,
-    gap: 11,
+    gap: 12,
   });
 
   useEffect(() => {
@@ -326,8 +328,8 @@ export default function VhsProjectsArchive() {
       const mobile = window.innerWidth <= 767;
       const H = mobile
         ? Math.min(window.innerWidth * 0.56, window.innerHeight * 0.38)
-        : Math.min(window.innerHeight * 0.42, window.innerWidth * 0.22);
-      const ws = (H * 142) / 840;
+        : Math.min(window.innerHeight * 0.42, window.innerWidth * 0.21);
+      const ws = (H * 156) / 840;
       const d = (H * 474) / 900;
       const gap = H * 0.035;
 
@@ -408,7 +410,6 @@ export default function VhsProjectsArchive() {
       st.tiltY += (targetTiltY - st.tiltY) * tiltEase;
       st.tiltX += (targetTiltX - st.tiltX) * tiltEase;
 
-      const maxVisibleOffset = 3.65 * (st.ws + st.gap) + 0.6 * st.d;
       const liftEase = reduced ? 1 : 1 - Math.exp(-12 * dt);
 
       for (let v = 0; v < TOTAL_TAPES; v++) {
@@ -419,12 +420,13 @@ export default function VhsProjectsArchive() {
         if (r > TOTAL_TAPES / 2) r -= TOTAL_TAPES;
         if (r < -TOTAL_TAPES / 2) r += TOTAL_TAPES;
 
-        const x = r * (st.ws + st.gap) + (st.d - st.ws + 1.6 * st.gap) * stepB(r);
-
-        if (Math.abs(x) > maxVisibleOffset || Math.abs(x) > W / 2 + 1.5 * st.d) {
+        // Strictly show 3 spines on left (r in [-3, -1]), 1 center (r = 0), 3 spines on right (r in [1, 3])
+        if (Math.abs(r) > 3.15) {
           el.style.visibility = "hidden";
           continue;
         }
+
+        const x = r * (st.ws + st.gap) + (st.d - st.ws + 1.6 * st.gap) * stepB(r);
         el.style.visibility = "visible";
 
         const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
@@ -706,31 +708,6 @@ export default function VhsProjectsArchive() {
         }}
       />
 
-      {/* Top Bar */}
-      <header className="absolute inset-x-0 top-0 z-30 grid h-[64px] grid-cols-[1fr_auto_1fr] items-center px-4 md:h-[84px] md:px-8">
-        <a
-          href="#about"
-          onPointerEnter={() => (stateRef.current.overBtn = true)}
-          onPointerLeave={() => (stateRef.current.overBtn = false)}
-          className="inline-flex h-[21px] w-fit items-center border border-[#1E1B3A]/90 px-2 text-[9px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] md:text-[10.5px]"
-        >
-          ABOUT
-        </a>
-
-        <div className="flex flex-col items-center gap-[5px]">
-          <span className="font-serif text-[17px] font-bold leading-none tracking-[0.04em] text-[#1E1B3A] md:text-[22px]">
-            SINCHAN ARCHIVE
-          </span>
-          <span className="pl-[0.34em] text-[7.5px] font-semibold uppercase leading-none tracking-[0.34em] text-[#E8B4B8] md:text-[9px]">
-            PROJECT TAPE SHELF
-          </span>
-        </div>
-
-        <span className="hidden justify-self-end text-[10.5px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] md:inline-block">
-          BUILDS 2020 – PRESENT
-        </span>
-      </header>
-
       {/* Category Tabs */}
       <nav
         aria-label="Project categories"
@@ -757,9 +734,7 @@ export default function VhsProjectsArchive() {
                 onClick={() => jumpToCategory(cat.key)}
                 onPointerEnter={() => (stateRef.current.overBtn = true)}
                 onPointerLeave={() => (stateRef.current.overBtn = false)}
-                className={`relative z-10 -ml-px inline-flex h-[23px] items-center whitespace-nowrap border border-[#1E1B3A]/90 px-[7px] text-[9px] font-semibold uppercase leading-none tracking-[0.09em] transition-colors duration-[450ms] first:ml-0 md:px-[11px] md:text-[10.5px] ${
-                  isActive ? "text-[#1E1B3A]" : "text-[#1E1B3A]"
-                }`}
+                className="relative z-10 -ml-px inline-flex h-[23px] items-center whitespace-nowrap border border-[#1E1B3A]/90 px-[7px] text-[9px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] transition-colors duration-[450ms] first:ml-0 md:px-[11px] md:text-[10.5px]"
               >
                 {cat.label}
               </button>
@@ -862,7 +837,8 @@ export default function VhsProjectsArchive() {
                     backfaceVisibility: "hidden",
                     transform: "translateZ(calc(var(--d) / 2))",
                     backgroundImage: `url("${p.spineSrc}")`,
-                    backgroundSize: "100% 100%",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
                   }}
                 >
                   <div
@@ -888,7 +864,8 @@ export default function VhsProjectsArchive() {
                     transform: "rotateY(90deg) translateZ(calc(var(--ws) / 2))",
                     boxShadow: "0 30px 60px -28px rgba(30, 27, 58, 0.55)",
                     backgroundImage: `url("${p.coverSrc}")`,
-                    backgroundSize: "100% 100%",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
                   }}
                 >
                   <div
@@ -967,32 +944,6 @@ export default function VhsProjectsArchive() {
           <path d="M13 1L17 5L13 9M17 5H1" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       </button>
-
-      {/* Footer */}
-      <footer className="absolute inset-x-4 bottom-[18px] z-30 flex items-center justify-between text-[9px] font-semibold uppercase leading-none tracking-[0.09em] text-[#1E1B3A] md:inset-x-8 md:bottom-[26px] md:text-[10.5px]">
-        <span>© SINCHAN SUVARNA. ALL RIGHTS RESERVED.</span>
-        <div className="flex items-center gap-1.5">
-          <a
-            href="https://github.com/Chan-nie"
-            target="_blank"
-            rel="noreferrer"
-            onPointerEnter={() => (stateRef.current.overBtn = true)}
-            onPointerLeave={() => (stateRef.current.overBtn = false)}
-            className="text-[#1E1B3A] no-underline hover:text-[#E8B4B8]"
-          >
-            GH
-          </a>
-          <span>/</span>
-          <a
-            href="#top"
-            onPointerEnter={() => (stateRef.current.overBtn = true)}
-            onPointerLeave={() => (stateRef.current.overBtn = false)}
-            className="text-[#1E1B3A] no-underline hover:text-[#E8B4B8]"
-          >
-            TOP
-          </a>
-        </div>
-      </footer>
 
       {/* Custom Ring Cursor */}
       <div
